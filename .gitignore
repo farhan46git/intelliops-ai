@@ -1,0 +1,22 @@
+# Java / Maven
+backend-java/target/
+*.class
+*.jar
+*.war
+
+# Python
+ml-service-python/venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment & Secrets
+.env
+*.env
+
+# IDE & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
