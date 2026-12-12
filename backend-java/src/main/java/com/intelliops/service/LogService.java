@@ -2,13 +2,17 @@ package com.intelliops.service;
 
 import com.intelliops.dto.LogIngestRequest;
 import com.intelliops.dto.LogResponse;
+import com.intelliops.dto.MlAnalyzeResponse;
+import com.intelliops.entity.AnomalyResult;
 import com.intelliops.entity.ApplicationLog;
 import com.intelliops.entity.MonitoredService;
 import com.intelliops.exception.ResourceNotFoundException;
+import com.intelliops.repository.AnomalyResultRepository;
 import com.intelliops.repository.ApplicationLogRepository;
 import com.intelliops.repository.MonitoredServiceRepository;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,12 +24,18 @@ public class LogService {
 
     private final ApplicationLogRepository logRepository;
     private final MonitoredServiceRepository serviceRepository;
+    private final AnomalyResultRepository anomalyResultRepository;
+    private final MlClientService mlClientService;
 
     public LogService(
             ApplicationLogRepository logRepository,
-            MonitoredServiceRepository serviceRepository) {
+            MonitoredServiceRepository serviceRepository,
+            AnomalyResultRepository anomalyResultRepository,
+            MlClientService mlClientService) {
         this.logRepository = logRepository;
         this.serviceRepository = serviceRepository;
+        this.anomalyResultRepository = anomalyResultRepository;
+        this.mlClientService = mlClientService;
     }
 
     @Transactional
@@ -44,8 +54,28 @@ public class LogService {
         log.setResponseTimeMs(request.getResponseTimeMs() != null ? request.getResponseTimeMs() : 0);
         log.setLoggedAt(request.getLoggedAt() != null ? request.getLoggedAt() : LocalDateTime.now());
 
-        ApplicationLog saved = logRepository.save(log);
-        return LogResponse.fromEntity(saved);
+        ApplicationLog savedLog = logRepository.save(log);
+
+        // Call Python ML microservice
+        Optional<MlAnalyzeResponse> mlOpt = mlClientService.analyzeLog(
+                service.getServiceName(),
+                savedLog.getLogLevel(),
+                savedLog.getMessage(),
+                savedLog.getResponseTimeMs()
+        );
+
+        AnomalyResult savedAnomaly = null;
+        if (mlOpt.isPresent()) {
+            MlAnalyzeResponse ml = mlOpt.get();
+            AnomalyResult anomaly = new AnomalyResult();
+            anomaly.setLog(savedLog);
+            anomaly.setIsAnomaly(Boolean.TRUE.equals(ml.getIsAnomaly()));
+            anomaly.setAnomalyScore(ml.getAnomalyScore() != null ? ml.getAnomalyScore() : 0.0);
+            anomaly.setModelVersion(ml.getModelVersion() != null ? ml.getModelVersion() : "unknown");
+            savedAnomaly = anomalyResultRepository.save(anomaly);
+        }
+
+        return LogResponse.fromEntity(savedLog, savedAnomaly);
     }
 
     @Transactional(readOnly = true)
@@ -65,14 +95,19 @@ public class LogService {
             logs = logRepository.findAllByOrderByLoggedAtDesc();
         }
 
-        return logs.stream().map(LogResponse::fromEntity).toList();
+        return logs.stream()
+                .map(log -> LogResponse.fromEntity(
+                        log,
+                        anomalyResultRepository.findByLogId(log.getId()).orElse(null)))
+                .toList();
     }
 
     @Transactional(readOnly = true)
     public LogResponse getLogById(Long id) {
         ApplicationLog log = logRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Log not found with id: " + id));
-        return LogResponse.fromEntity(log);
+        AnomalyResult anomaly = anomalyResultRepository.findByLogId(log.getId()).orElse(null);
+        return LogResponse.fromEntity(log, anomaly);
     }
 
     private String resolveLogLevel(String providedLevel, String message) {

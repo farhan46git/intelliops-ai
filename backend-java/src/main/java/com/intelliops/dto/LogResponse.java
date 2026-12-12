@@ -1,5 +1,6 @@
 package com.intelliops.dto;
 
+import com.intelliops.entity.AnomalyResult;
 import com.intelliops.entity.ApplicationLog;
 import java.time.LocalDateTime;
 
@@ -14,11 +15,18 @@ public class LogResponse {
     private Integer responseTimeMs;
     private LocalDateTime loggedAt;
     private LocalDateTime createdAt;
+    private Boolean anomalyDetected;
+    private Double anomalyScore;
+    private String modelVersion;
 
     public LogResponse() {
     }
 
     public static LogResponse fromEntity(ApplicationLog log) {
+        return fromEntity(log, null);
+    }
+
+    public static LogResponse fromEntity(ApplicationLog log, AnomalyResult anomaly) {
         LogResponse dto = new LogResponse();
         dto.setId(log.getId());
         dto.setServiceId(log.getService().getId());
@@ -29,6 +37,11 @@ public class LogResponse {
         dto.setResponseTimeMs(log.getResponseTimeMs());
         dto.setLoggedAt(log.getLoggedAt());
         dto.setCreatedAt(log.getCreatedAt());
+        if (anomaly != null) {
+            dto.setAnomalyDetected(anomaly.getIsAnomaly());
+            dto.setAnomalyScore(anomaly.getAnomalyScore());
+            dto.setModelVersion(anomaly.getModelVersion());
+        }
         return dto;
     }
 
@@ -102,5 +115,29 @@ public class LogResponse {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Boolean getAnomalyDetected() {
+        return anomalyDetected;
+    }
+
+    public void setAnomalyDetected(Boolean anomalyDetected) {
+        this.anomalyDetected = anomalyDetected;
+    }
+
+    public Double getAnomalyScore() {
+        return anomalyScore;
+    }
+
+    public void setAnomalyScore(Double anomalyScore) {
+        this.anomalyScore = anomalyScore;
+    }
+
+    public String getModelVersion() {
+        return modelVersion;
+    }
+
+    public void setModelVersion(String modelVersion) {
+        this.modelVersion = modelVersion;
     }
 }
