@@ -1,0 +1,129 @@
+{
+    "info": {
+        "name": "IntelliOps AI API Collection",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080"
+        },
+        {
+            "key": "token",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "1. Auth - Login (Auto Saves Token)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const res = pm.response.json();",
+                            "if (res.token) { pm.collectionVariables.set('token', res.token); }",
+                            "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"farhan@intelliops.local\",\n  \"password\": \"password123\"\n}"
+                }
+            }
+        },
+        {
+            "name": "2. Dashboard - Get Stats",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": "{{baseUrl}}/api/dashboard/stats"
+            }
+        },
+        {
+            "name": "3. Services - List All",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": "{{baseUrl}}/api/services"
+            }
+        },
+        {
+            "name": "4. Logs - Ingest Critical Log",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": "{{baseUrl}}/api/logs",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"serviceName\": \"payment-service\",\n  \"message\": \"Database connection pool exhausted: HikariPool timeout\",\n  \"sourceIp\": \"10.0.2.88\",\n  \"responseTimeMs\": 15000\n}"
+                }
+            }
+        },
+        {
+            "name": "5. Incidents - List All",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": "{{baseUrl}}/api/incidents"
+            }
+        },
+        {
+            "name": "6. Incidents - Update Status",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": "{{baseUrl}}/api/incidents/1",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"status\": \"RESOLVED\",\n  \"remarks\": \"Increased HikariPool maxPoolSize to 30\"\n}"
+                }
+            }
+        }
+    ]
+}
