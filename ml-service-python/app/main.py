@@ -3,7 +3,9 @@ import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException
 
+from app.schemas.ai_schema import AiExplainRequest, AiExplainResponse
 from app.schemas.log_schema import LogAnalyzeRequest, LogAnalyzeResponse
+from app.services.ai_explainer import generate_ai_explanation
 from app.services.feature_extractor import extract_features
 
 app = FastAPI(
@@ -57,3 +59,8 @@ def analyze_log(request: LogAnalyzeRequest):
         model_version=ml_model.model_version,
         reason=reason,
     )
+
+
+@app.post("/api/ai/explain-error", response_model=AiExplainResponse)
+def explain_error(request: AiExplainRequest):
+    return generate_ai_explanation(request)
