@@ -1,0 +1,1001 @@
+service_name,log_level,message,response_time_ms,label
+order-service,INFO,Cache hit for user profile,43,0
+order-service,INFO,Order status fetched from database,269,0
+order-service,INFO,Request processed successfully,182,0
+payment-service,INFO,Cache hit for user profile,290,0
+payment-service,INFO,User session verified,312,0
+auth-service,INFO,Request processed successfully,268,0
+auth-service,INFO,Token refreshed cleanly,242,0
+notification-service,INFO,Cache hit for user profile,29,0
+order-service,INFO,Order status fetched from database,137,0
+notification-service,INFO,Request processed successfully,172,0
+payment-service,INFO,Request processed successfully,125,0
+auth-service,INFO,Request processed successfully,293,0
+auth-service,INFO,User session verified,160,0
+notification-service,INFO,User session verified,243,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",828,0
+notification-service,INFO,User session verified,276,0
+order-service,WARN,"Cache miss, falling back to database query",497,0
+auth-service,INFO,Token refreshed cleanly,204,0
+order-service,INFO,Health check passed,45,0
+order-service,WARN,"Cache miss, falling back to database query",612,0
+payment-service,INFO,Cache hit for user profile,26,0
+auth-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",10573,1
+auth-service,INFO,Health check passed,348,0
+order-service,INFO,User session verified,70,0
+auth-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,21661,1
+payment-service,INFO,Token refreshed cleanly,66,0
+payment-service,INFO,Cache hit for user profile,94,0
+payment-service,INFO,Token refreshed cleanly,44,0
+payment-service,INFO,Token refreshed cleanly,180,0
+order-service,INFO,User session verified,275,0
+notification-service,INFO,Cache hit for user profile,41,0
+auth-service,INFO,Order status fetched from database,82,0
+notification-service,INFO,Health check passed,170,0
+notification-service,INFO,Health check passed,159,0
+auth-service,INFO,Health check passed,225,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",646,0
+order-service,WARN,"Slow response from downstream API, retry attempted",455,0
+order-service,INFO,Token refreshed cleanly,209,0
+order-service,WARN,"Cache miss, falling back to database query",440,0
+notification-service,INFO,Request processed successfully,42,0
+order-service,INFO,Cache hit for user profile,68,0
+order-service,INFO,Token refreshed cleanly,126,0
+notification-service,WARN,"Cache miss, falling back to database query",568,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",682,0
+order-service,INFO,Order status fetched from database,96,0
+order-service,INFO,User session verified,51,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",434,0
+order-service,INFO,Cache hit for user profile,285,0
+auth-service,INFO,Token refreshed cleanly,223,0
+order-service,INFO,User session verified,70,0
+payment-service,ERROR,OutOfMemoryError: Java heap space exhausted during batch job,6667,1
+notification-service,INFO,User session verified,314,0
+payment-service,INFO,User session verified,127,0
+order-service,WARN,Response delayed slightly above 500ms threshold,798,0
+auth-service,INFO,Token refreshed cleanly,25,0
+auth-service,INFO,Order status fetched from database,75,0
+order-service,INFO,Token refreshed cleanly,108,0
+payment-service,INFO,Cache hit for user profile,182,0
+notification-service,INFO,Request processed successfully,108,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",653,0
+notification-service,INFO,Health check passed,304,0
+notification-service,INFO,Order status fetched from database,58,0
+order-service,INFO,Token refreshed cleanly,340,0
+payment-service,INFO,User session verified,335,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,708,0
+order-service,WARN,Response delayed slightly above 500ms threshold,434,0
+auth-service,INFO,Token refreshed cleanly,75,0
+notification-service,INFO,Health check passed,277,0
+order-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,9389,1
+notification-service,INFO,Order status fetched from database,218,0
+notification-service,INFO,Health check passed,54,0
+payment-service,INFO,Token refreshed cleanly,305,0
+order-service,INFO,User session verified,348,0
+order-service,WARN,Response delayed slightly above 500ms threshold,389,0
+payment-service,INFO,Request processed successfully,121,0
+payment-service,INFO,Health check passed,70,0
+order-service,WARN,"Slow response from downstream API, retry attempted",674,0
+auth-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",3968,1
+order-service,INFO,Order status fetched from database,292,0
+payment-service,INFO,Order status fetched from database,300,0
+payment-service,CRITICAL,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,8771,1
+auth-service,INFO,User session verified,31,0
+notification-service,WARN,"Cache miss, falling back to database query",405,0
+notification-service,ERROR,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",5225,1
+notification-service,INFO,Token refreshed cleanly,122,0
+notification-service,INFO,Health check passed,275,0
+notification-service,INFO,Health check passed,338,0
+notification-service,INFO,Order status fetched from database,229,0
+auth-service,INFO,Request processed successfully,70,0
+payment-service,INFO,Health check passed,137,0
+payment-service,INFO,Cache hit for user profile,93,0
+payment-service,INFO,Token refreshed cleanly,176,0
+payment-service,INFO,Health check passed,178,0
+order-service,INFO,Order status fetched from database,227,0
+auth-service,INFO,Order status fetched from database,215,0
+order-service,WARN,Response delayed slightly above 500ms threshold,718,0
+order-service,WARN,Response delayed slightly above 500ms threshold,663,0
+notification-service,INFO,User session verified,283,0
+payment-service,INFO,Order status fetched from database,327,0
+notification-service,INFO,Request processed successfully,46,0
+auth-service,INFO,User session verified,17,0
+order-service,INFO,Order status fetched from database,270,0
+order-service,INFO,Cache hit for user profile,61,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,402,0
+order-service,INFO,Cache hit for user profile,84,0
+order-service,INFO,Order status fetched from database,270,0
+notification-service,INFO,Cache hit for user profile,119,0
+auth-service,INFO,Health check passed,161,0
+auth-service,INFO,Order status fetched from database,332,0
+notification-service,INFO,Request processed successfully,141,0
+auth-service,INFO,Order status fetched from database,156,0
+auth-service,INFO,Request processed successfully,55,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,407,0
+payment-service,INFO,Token refreshed cleanly,168,0
+auth-service,INFO,User session verified,262,0
+notification-service,INFO,Request processed successfully,309,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,749,0
+notification-service,INFO,Health check passed,45,0
+notification-service,INFO,Request processed successfully,166,0
+auth-service,INFO,Request processed successfully,320,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",443,0
+auth-service,INFO,Token refreshed cleanly,94,0
+auth-service,INFO,Request processed successfully,339,0
+notification-service,INFO,Order status fetched from database,295,0
+payment-service,CRITICAL,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,21677,1
+order-service,INFO,Request processed successfully,300,0
+notification-service,INFO,Order status fetched from database,20,0
+payment-service,INFO,Order status fetched from database,219,0
+auth-service,CRITICAL,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",8526,1
+notification-service,INFO,Cache hit for user profile,45,0
+payment-service,INFO,Token refreshed cleanly,196,0
+notification-service,INFO,Cache hit for user profile,63,0
+order-service,INFO,User session verified,195,0
+order-service,INFO,Request processed successfully,64,0
+order-service,INFO,Cache hit for user profile,58,0
+auth-service,INFO,Request processed successfully,117,0
+notification-service,INFO,Health check passed,340,0
+payment-service,INFO,Token refreshed cleanly,212,0
+notification-service,INFO,Request processed successfully,174,0
+payment-service,INFO,Cache hit for user profile,204,0
+order-service,INFO,Health check passed,221,0
+payment-service,INFO,User session verified,159,0
+order-service,INFO,Cache hit for user profile,285,0
+order-service,INFO,Token refreshed cleanly,183,0
+payment-service,INFO,Order status fetched from database,188,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",393,0
+notification-service,INFO,Request processed successfully,204,0
+payment-service,INFO,Request processed successfully,263,0
+payment-service,ERROR,"FATAL: Unhandled exception in OrderController, circuit breaker opened",13918,1
+payment-service,INFO,Order status fetched from database,55,0
+order-service,INFO,Token refreshed cleanly,165,0
+notification-service,INFO,Request processed successfully,251,0
+notification-service,WARN,"Cache miss, falling back to database query",754,0
+auth-service,INFO,Order status fetched from database,70,0
+notification-service,INFO,Token refreshed cleanly,82,0
+notification-service,WARN,"Cache miss, falling back to database query",618,0
+payment-service,INFO,Request processed successfully,28,0
+payment-service,INFO,User session verified,75,0
+notification-service,INFO,Request processed successfully,79,0
+payment-service,INFO,Order status fetched from database,180,0
+payment-service,INFO,User session verified,301,0
+order-service,INFO,Order status fetched from database,270,0
+order-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,26732,1
+payment-service,INFO,Health check passed,272,0
+payment-service,INFO,Health check passed,117,0
+order-service,INFO,Health check passed,182,0
+order-service,INFO,Request processed successfully,349,0
+notification-service,INFO,Request processed successfully,128,0
+payment-service,INFO,Request processed successfully,246,0
+payment-service,INFO,Health check passed,17,0
+auth-service,INFO,Order status fetched from database,254,0
+notification-service,INFO,Token refreshed cleanly,270,0
+order-service,INFO,Order status fetched from database,223,0
+notification-service,WARN,"Cache miss, falling back to database query",789,0
+order-service,INFO,Health check passed,154,0
+notification-service,INFO,Order status fetched from database,260,0
+order-service,WARN,"Cache miss, falling back to database query",528,0
+auth-service,INFO,Token refreshed cleanly,345,0
+payment-service,INFO,Token refreshed cleanly,39,0
+notification-service,INFO,Health check passed,283,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,383,0
+payment-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",21070,1
+order-service,INFO,Order status fetched from database,262,0
+order-service,WARN,Response delayed slightly above 500ms threshold,490,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,921,0
+order-service,WARN,Response delayed slightly above 500ms threshold,590,0
+order-service,INFO,Order status fetched from database,154,0
+notification-service,INFO,Token refreshed cleanly,115,0
+payment-service,INFO,Cache hit for user profile,199,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,555,0
+payment-service,INFO,Order status fetched from database,228,0
+payment-service,WARN,"Slow response from downstream API, retry attempted",694,0
+notification-service,INFO,Order status fetched from database,35,0
+payment-service,INFO,Cache hit for user profile,60,0
+auth-service,INFO,Request processed successfully,200,0
+auth-service,INFO,Token refreshed cleanly,130,0
+notification-service,INFO,Token refreshed cleanly,183,0
+order-service,INFO,Cache hit for user profile,93,0
+notification-service,INFO,Token refreshed cleanly,344,0
+order-service,INFO,Request processed successfully,115,0
+payment-service,INFO,User session verified,131,0
+notification-service,INFO,User session verified,280,0
+order-service,INFO,Cache hit for user profile,333,0
+notification-service,INFO,Order status fetched from database,317,0
+payment-service,INFO,User session verified,122,0
+auth-service,INFO,Order status fetched from database,186,0
+auth-service,INFO,Request processed successfully,262,0
+auth-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,4302,1
+payment-service,INFO,Health check passed,30,0
+auth-service,INFO,Order status fetched from database,35,0
+payment-service,INFO,User session verified,179,0
+payment-service,WARN,"Slow response from downstream API, retry attempted",417,0
+auth-service,INFO,Request processed successfully,107,0
+payment-service,INFO,Health check passed,276,0
+order-service,INFO,User session verified,215,0
+auth-service,INFO,Cache hit for user profile,91,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,646,0
+payment-service,INFO,Health check passed,30,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,909,0
+auth-service,CRITICAL,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",19554,1
+auth-service,INFO,Health check passed,245,0
+notification-service,ERROR,OutOfMemoryError: Java heap space exhausted during batch job,19525,1
+notification-service,INFO,Order status fetched from database,112,0
+payment-service,INFO,Token refreshed cleanly,217,0
+auth-service,INFO,Cache hit for user profile,64,0
+payment-service,INFO,User session verified,87,0
+order-service,WARN,"Slow response from downstream API, retry attempted",867,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,449,0
+notification-service,INFO,Order status fetched from database,291,0
+payment-service,INFO,User session verified,57,0
+order-service,INFO,Order status fetched from database,281,0
+order-service,WARN,Response delayed slightly above 500ms threshold,359,0
+order-service,WARN,"Cache miss, falling back to database query",693,0
+notification-service,INFO,Request processed successfully,223,0
+order-service,INFO,Request processed successfully,59,0
+payment-service,INFO,User session verified,21,0
+auth-service,INFO,User session verified,296,0
+payment-service,INFO,Health check passed,147,0
+order-service,INFO,Order status fetched from database,104,0
+notification-service,INFO,Token refreshed cleanly,187,0
+auth-service,ERROR,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",14270,1
+payment-service,INFO,Health check passed,147,0
+payment-service,INFO,Request processed successfully,103,0
+auth-service,INFO,Token refreshed cleanly,320,0
+payment-service,INFO,Cache hit for user profile,230,0
+notification-service,INFO,Request processed successfully,263,0
+order-service,INFO,Order status fetched from database,163,0
+auth-service,INFO,Token refreshed cleanly,282,0
+auth-service,INFO,User session verified,167,0
+auth-service,INFO,Order status fetched from database,255,0
+order-service,INFO,Cache hit for user profile,131,0
+order-service,INFO,Request processed successfully,216,0
+order-service,INFO,Cache hit for user profile,128,0
+payment-service,WARN,"Slow response from downstream API, retry attempted",447,0
+auth-service,INFO,Cache hit for user profile,258,0
+auth-service,INFO,Health check passed,310,0
+payment-service,INFO,User session verified,175,0
+order-service,INFO,Request processed successfully,30,0
+auth-service,INFO,Token refreshed cleanly,240,0
+payment-service,INFO,Request processed successfully,113,0
+payment-service,INFO,Token refreshed cleanly,50,0
+notification-service,INFO,Health check passed,39,0
+notification-service,INFO,User session verified,157,0
+auth-service,INFO,Cache hit for user profile,196,0
+auth-service,INFO,User session verified,50,0
+notification-service,INFO,Order status fetched from database,114,0
+notification-service,INFO,Cache hit for user profile,25,0
+notification-service,INFO,Cache hit for user profile,55,0
+order-service,INFO,Request processed successfully,74,0
+notification-service,INFO,Request processed successfully,165,0
+notification-service,INFO,Order status fetched from database,207,0
+notification-service,INFO,Order status fetched from database,98,0
+payment-service,INFO,Request processed successfully,39,0
+notification-service,INFO,User session verified,179,0
+payment-service,INFO,Health check passed,136,0
+auth-service,INFO,Request processed successfully,176,0
+auth-service,INFO,Request processed successfully,336,0
+auth-service,WARN,"Cache miss, falling back to database query",421,0
+auth-service,INFO,User session verified,39,0
+payment-service,INFO,Health check passed,77,0
+auth-service,INFO,Order status fetched from database,139,0
+payment-service,INFO,Order status fetched from database,129,0
+notification-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,20582,1
+order-service,INFO,Order status fetched from database,86,0
+order-service,INFO,Cache hit for user profile,267,0
+auth-service,INFO,Token refreshed cleanly,35,0
+notification-service,INFO,Request processed successfully,278,0
+order-service,INFO,Health check passed,121,0
+order-service,INFO,Cache hit for user profile,235,0
+order-service,INFO,Health check passed,129,0
+auth-service,INFO,Order status fetched from database,210,0
+auth-service,INFO,Order status fetched from database,266,0
+payment-service,INFO,Health check passed,72,0
+payment-service,INFO,Order status fetched from database,262,0
+notification-service,INFO,Health check passed,212,0
+order-service,INFO,User session verified,231,0
+order-service,INFO,Cache hit for user profile,101,0
+auth-service,INFO,Request processed successfully,234,0
+payment-service,INFO,Request processed successfully,284,0
+auth-service,INFO,Order status fetched from database,97,0
+auth-service,INFO,Request processed successfully,271,0
+auth-service,INFO,Token refreshed cleanly,319,0
+notification-service,INFO,Health check passed,272,0
+notification-service,INFO,User session verified,224,0
+order-service,INFO,Token refreshed cleanly,162,0
+order-service,CRITICAL,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",26565,1
+payment-service,INFO,Cache hit for user profile,298,0
+notification-service,INFO,Order status fetched from database,179,0
+notification-service,INFO,Cache hit for user profile,149,0
+notification-service,INFO,Token refreshed cleanly,342,0
+notification-service,INFO,Order status fetched from database,50,0
+payment-service,INFO,Health check passed,231,0
+payment-service,INFO,User session verified,136,0
+payment-service,INFO,User session verified,303,0
+payment-service,INFO,Request processed successfully,167,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,814,0
+auth-service,INFO,Cache hit for user profile,110,0
+auth-service,INFO,Cache hit for user profile,222,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,913,0
+auth-service,INFO,Cache hit for user profile,311,0
+payment-service,INFO,Request processed successfully,207,0
+auth-service,INFO,User session verified,182,0
+notification-service,INFO,Health check passed,22,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,786,0
+payment-service,INFO,User session verified,74,0
+payment-service,ERROR,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",12216,1
+order-service,INFO,Order status fetched from database,328,0
+payment-service,INFO,Order status fetched from database,283,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,691,0
+notification-service,INFO,User session verified,193,0
+order-service,CRITICAL,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,4887,1
+payment-service,WARN,"Cache miss, falling back to database query",741,0
+payment-service,WARN,"Slow response from downstream API, retry attempted",389,0
+notification-service,INFO,Cache hit for user profile,289,0
+payment-service,INFO,Cache hit for user profile,211,0
+payment-service,INFO,Health check passed,266,0
+payment-service,INFO,Cache hit for user profile,224,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,401,0
+auth-service,INFO,User session verified,35,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,742,0
+notification-service,INFO,Cache hit for user profile,334,0
+notification-service,INFO,Health check passed,88,0
+notification-service,INFO,User session verified,17,0
+order-service,INFO,Cache hit for user profile,253,0
+order-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,12730,1
+payment-service,INFO,User session verified,268,0
+payment-service,INFO,Health check passed,267,0
+payment-service,INFO,Cache hit for user profile,203,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",355,0
+auth-service,INFO,Order status fetched from database,72,0
+auth-service,INFO,Cache hit for user profile,296,0
+notification-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,18608,1
+payment-service,INFO,Order status fetched from database,313,0
+auth-service,INFO,Health check passed,74,0
+order-service,INFO,Token refreshed cleanly,130,0
+payment-service,CRITICAL,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,9782,1
+payment-service,INFO,User session verified,25,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",419,0
+payment-service,INFO,Request processed successfully,337,0
+notification-service,INFO,Request processed successfully,348,0
+auth-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,15381,1
+notification-service,INFO,Token refreshed cleanly,72,0
+payment-service,INFO,Cache hit for user profile,112,0
+notification-service,INFO,Order status fetched from database,210,0
+order-service,INFO,User session verified,343,0
+auth-service,INFO,Health check passed,135,0
+payment-service,INFO,Cache hit for user profile,141,0
+notification-service,INFO,Order status fetched from database,125,0
+notification-service,INFO,Health check passed,112,0
+order-service,INFO,Token refreshed cleanly,130,0
+order-service,INFO,Request processed successfully,182,0
+order-service,INFO,Order status fetched from database,203,0
+order-service,INFO,User session verified,340,0
+notification-service,INFO,Token refreshed cleanly,32,0
+notification-service,INFO,Cache hit for user profile,323,0
+order-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",21211,1
+auth-service,INFO,Request processed successfully,65,0
+notification-service,INFO,Cache hit for user profile,16,0
+notification-service,INFO,User session verified,346,0
+payment-service,INFO,Order status fetched from database,68,0
+auth-service,INFO,Cache hit for user profile,95,0
+notification-service,INFO,Token refreshed cleanly,77,0
+notification-service,INFO,Token refreshed cleanly,54,0
+auth-service,INFO,User session verified,204,0
+order-service,INFO,Health check passed,328,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,826,0
+auth-service,INFO,User session verified,259,0
+notification-service,ERROR,OutOfMemoryError: Java heap space exhausted during batch job,15251,1
+order-service,INFO,Request processed successfully,53,0
+payment-service,WARN,"Cache miss, falling back to database query",627,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",694,0
+auth-service,WARN,"Cache miss, falling back to database query",918,0
+auth-service,INFO,Order status fetched from database,97,0
+auth-service,INFO,Token refreshed cleanly,227,0
+auth-service,WARN,"Cache miss, falling back to database query",472,0
+order-service,INFO,Health check passed,28,0
+order-service,INFO,User session verified,145,0
+auth-service,INFO,Token refreshed cleanly,54,0
+auth-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",22359,1
+order-service,INFO,Order status fetched from database,148,0
+notification-service,INFO,Request processed successfully,111,0
+payment-service,INFO,User session verified,338,0
+order-service,INFO,Token refreshed cleanly,196,0
+notification-service,INFO,Cache hit for user profile,331,0
+notification-service,INFO,Order status fetched from database,145,0
+order-service,INFO,Cache hit for user profile,251,0
+payment-service,INFO,Cache hit for user profile,108,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,396,0
+order-service,INFO,Cache hit for user profile,294,0
+order-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",8160,1
+notification-service,INFO,User session verified,237,0
+notification-service,INFO,Health check passed,31,0
+notification-service,INFO,Request processed successfully,64,0
+order-service,INFO,Health check passed,224,0
+order-service,INFO,Order status fetched from database,233,0
+notification-service,INFO,Request processed successfully,45,0
+payment-service,INFO,Cache hit for user profile,299,0
+payment-service,INFO,Cache hit for user profile,76,0
+auth-service,INFO,Health check passed,69,0
+payment-service,INFO,Token refreshed cleanly,71,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",703,0
+payment-service,INFO,Token refreshed cleanly,161,0
+auth-service,INFO,Cache hit for user profile,323,0
+payment-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,8769,1
+order-service,INFO,Request processed successfully,20,0
+payment-service,INFO,Order status fetched from database,35,0
+order-service,INFO,Health check passed,317,0
+payment-service,INFO,Order status fetched from database,226,0
+payment-service,INFO,Health check passed,326,0
+notification-service,INFO,Health check passed,287,0
+auth-service,INFO,Order status fetched from database,193,0
+auth-service,WARN,"Cache miss, falling back to database query",469,0
+auth-service,INFO,Order status fetched from database,260,0
+payment-service,INFO,Order status fetched from database,66,0
+payment-service,INFO,User session verified,78,0
+notification-service,INFO,Token refreshed cleanly,73,0
+notification-service,WARN,"Cache miss, falling back to database query",583,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,680,0
+auth-service,INFO,Request processed successfully,95,0
+notification-service,INFO,User session verified,165,0
+payment-service,INFO,User session verified,75,0
+auth-service,INFO,Order status fetched from database,95,0
+auth-service,INFO,User session verified,137,0
+auth-service,INFO,Token refreshed cleanly,138,0
+order-service,INFO,Order status fetched from database,137,0
+payment-service,INFO,Health check passed,349,0
+payment-service,INFO,Token refreshed cleanly,183,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,359,0
+payment-service,INFO,Cache hit for user profile,166,0
+order-service,INFO,Token refreshed cleanly,51,0
+auth-service,INFO,Order status fetched from database,273,0
+notification-service,INFO,Request processed successfully,120,0
+order-service,INFO,User session verified,225,0
+notification-service,INFO,Health check passed,114,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",727,0
+notification-service,INFO,Request processed successfully,243,0
+order-service,INFO,User session verified,343,0
+payment-service,WARN,"Slow response from downstream API, retry attempted",756,0
+payment-service,INFO,User session verified,129,0
+notification-service,INFO,Token refreshed cleanly,159,0
+notification-service,INFO,Order status fetched from database,208,0
+payment-service,INFO,Order status fetched from database,16,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,475,0
+auth-service,INFO,Order status fetched from database,44,0
+payment-service,INFO,Order status fetched from database,94,0
+auth-service,INFO,Cache hit for user profile,175,0
+order-service,INFO,Health check passed,59,0
+notification-service,INFO,User session verified,324,0
+notification-service,INFO,Order status fetched from database,339,0
+auth-service,INFO,User session verified,77,0
+auth-service,INFO,User session verified,85,0
+notification-service,INFO,Health check passed,106,0
+payment-service,INFO,Request processed successfully,186,0
+payment-service,INFO,Health check passed,148,0
+auth-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,14420,1
+notification-service,INFO,Health check passed,300,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",864,0
+notification-service,INFO,Health check passed,269,0
+auth-service,INFO,Order status fetched from database,50,0
+order-service,INFO,User session verified,191,0
+auth-service,INFO,Order status fetched from database,223,0
+payment-service,INFO,User session verified,183,0
+order-service,INFO,Health check passed,293,0
+notification-service,INFO,Order status fetched from database,261,0
+payment-service,INFO,Health check passed,127,0
+notification-service,INFO,Order status fetched from database,322,0
+payment-service,INFO,Cache hit for user profile,235,0
+payment-service,WARN,"Cache miss, falling back to database query",597,0
+auth-service,INFO,User session verified,216,0
+payment-service,INFO,Order status fetched from database,115,0
+auth-service,INFO,Cache hit for user profile,113,0
+order-service,WARN,"Cache miss, falling back to database query",482,0
+payment-service,INFO,Health check passed,173,0
+auth-service,INFO,Order status fetched from database,25,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,565,0
+order-service,INFO,User session verified,264,0
+payment-service,INFO,User session verified,152,0
+notification-service,INFO,Cache hit for user profile,24,0
+payment-service,INFO,Order status fetched from database,139,0
+order-service,INFO,Request processed successfully,165,0
+payment-service,INFO,User session verified,295,0
+notification-service,INFO,Request processed successfully,62,0
+auth-service,INFO,Token refreshed cleanly,291,0
+payment-service,INFO,Request processed successfully,45,0
+payment-service,INFO,Request processed successfully,44,0
+auth-service,INFO,Order status fetched from database,209,0
+auth-service,INFO,Health check passed,118,0
+order-service,INFO,Cache hit for user profile,164,0
+auth-service,INFO,Cache hit for user profile,155,0
+notification-service,INFO,Order status fetched from database,97,0
+order-service,INFO,User session verified,231,0
+notification-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,10960,1
+payment-service,INFO,Order status fetched from database,52,0
+payment-service,INFO,Cache hit for user profile,200,0
+payment-service,INFO,Health check passed,324,0
+auth-service,INFO,Health check passed,243,0
+notification-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,14467,1
+auth-service,INFO,Order status fetched from database,263,0
+notification-service,INFO,Order status fetched from database,27,0
+notification-service,INFO,Request processed successfully,222,0
+notification-service,INFO,Cache hit for user profile,230,0
+order-service,WARN,"Cache miss, falling back to database query",659,0
+order-service,INFO,Token refreshed cleanly,201,0
+payment-service,INFO,Health check passed,75,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",737,0
+payment-service,INFO,Order status fetched from database,25,0
+notification-service,INFO,Request processed successfully,338,0
+auth-service,INFO,Cache hit for user profile,229,0
+payment-service,INFO,Order status fetched from database,98,0
+notification-service,INFO,Cache hit for user profile,299,0
+notification-service,INFO,User session verified,132,0
+payment-service,INFO,Order status fetched from database,347,0
+auth-service,INFO,Health check passed,256,0
+notification-service,INFO,Cache hit for user profile,192,0
+auth-service,INFO,User session verified,95,0
+notification-service,INFO,Health check passed,282,0
+auth-service,INFO,User session verified,41,0
+order-service,INFO,Cache hit for user profile,151,0
+notification-service,INFO,Cache hit for user profile,191,0
+auth-service,INFO,Token refreshed cleanly,164,0
+auth-service,INFO,Order status fetched from database,74,0
+auth-service,INFO,User session verified,234,0
+order-service,WARN,"Slow response from downstream API, retry attempted",903,0
+order-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,6773,1
+auth-service,INFO,Cache hit for user profile,143,0
+auth-service,INFO,Request processed successfully,18,0
+order-service,INFO,Token refreshed cleanly,243,0
+auth-service,INFO,Request processed successfully,257,0
+notification-service,INFO,Token refreshed cleanly,202,0
+payment-service,INFO,Order status fetched from database,90,0
+auth-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,12373,1
+auth-service,INFO,User session verified,219,0
+order-service,INFO,Order status fetched from database,30,0
+auth-service,INFO,Order status fetched from database,97,0
+notification-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,6964,1
+payment-service,INFO,Health check passed,325,0
+order-service,WARN,Response delayed slightly above 500ms threshold,532,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,807,0
+auth-service,INFO,Token refreshed cleanly,79,0
+order-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,19380,1
+payment-service,INFO,Cache hit for user profile,183,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,787,0
+order-service,INFO,Cache hit for user profile,197,0
+payment-service,INFO,Request processed successfully,138,0
+payment-service,INFO,User session verified,213,0
+notification-service,INFO,Token refreshed cleanly,302,0
+auth-service,INFO,Token refreshed cleanly,212,0
+order-service,INFO,Request processed successfully,247,0
+order-service,WARN,"Slow response from downstream API, retry attempted",752,0
+order-service,WARN,"Cache miss, falling back to database query",635,0
+auth-service,INFO,User session verified,23,0
+notification-service,INFO,Request processed successfully,164,0
+payment-service,WARN,"Cache miss, falling back to database query",561,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",441,0
+auth-service,INFO,Request processed successfully,167,0
+auth-service,INFO,Health check passed,189,0
+payment-service,INFO,Request processed successfully,117,0
+payment-service,WARN,"Cache miss, falling back to database query",358,0
+payment-service,INFO,Cache hit for user profile,271,0
+notification-service,INFO,User session verified,213,0
+order-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,25992,1
+payment-service,INFO,Token refreshed cleanly,330,0
+notification-service,ERROR,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",27357,1
+payment-service,INFO,User session verified,326,0
+order-service,INFO,Request processed successfully,336,0
+order-service,INFO,Request processed successfully,345,0
+auth-service,ERROR,OutOfMemoryError: Java heap space exhausted during batch job,16592,1
+payment-service,INFO,User session verified,174,0
+auth-service,INFO,Request processed successfully,345,0
+payment-service,WARN,"Cache miss, falling back to database query",604,0
+order-service,INFO,Health check passed,341,0
+payment-service,INFO,Request processed successfully,165,0
+payment-service,INFO,Token refreshed cleanly,125,0
+order-service,INFO,Order status fetched from database,115,0
+payment-service,CRITICAL,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,22145,1
+order-service,INFO,Cache hit for user profile,103,0
+payment-service,INFO,Cache hit for user profile,169,0
+payment-service,INFO,Request processed successfully,206,0
+auth-service,INFO,Token refreshed cleanly,263,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,493,0
+payment-service,INFO,Request processed successfully,318,0
+notification-service,INFO,Cache hit for user profile,254,0
+payment-service,INFO,Cache hit for user profile,52,0
+order-service,INFO,Cache hit for user profile,220,0
+auth-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",9617,1
+auth-service,INFO,Cache hit for user profile,106,0
+payment-service,CRITICAL,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,27592,1
+payment-service,INFO,Cache hit for user profile,124,0
+order-service,INFO,Request processed successfully,112,0
+notification-service,INFO,Request processed successfully,183,0
+notification-service,INFO,User session verified,37,0
+notification-service,INFO,User session verified,160,0
+order-service,INFO,Order status fetched from database,37,0
+notification-service,INFO,Cache hit for user profile,272,0
+payment-service,WARN,"Cache miss, falling back to database query",751,0
+notification-service,INFO,Health check passed,302,0
+notification-service,INFO,User session verified,300,0
+auth-service,INFO,Token refreshed cleanly,146,0
+auth-service,INFO,Token refreshed cleanly,303,0
+notification-service,INFO,Order status fetched from database,183,0
+payment-service,INFO,User session verified,31,0
+auth-service,INFO,Health check passed,153,0
+notification-service,INFO,User session verified,17,0
+notification-service,INFO,Request processed successfully,62,0
+order-service,INFO,User session verified,116,0
+order-service,INFO,Token refreshed cleanly,53,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,552,0
+order-service,WARN,"Cache miss, falling back to database query",657,0
+auth-service,WARN,"Cache miss, falling back to database query",589,0
+notification-service,INFO,User session verified,123,0
+payment-service,INFO,Order status fetched from database,172,0
+auth-service,INFO,Order status fetched from database,167,0
+payment-service,INFO,Cache hit for user profile,323,0
+auth-service,INFO,Health check passed,332,0
+payment-service,INFO,Cache hit for user profile,262,0
+payment-service,INFO,Token refreshed cleanly,99,0
+order-service,WARN,"Slow response from downstream API, retry attempted",419,0
+order-service,INFO,Cache hit for user profile,46,0
+notification-service,INFO,Order status fetched from database,178,0
+auth-service,INFO,Token refreshed cleanly,194,0
+notification-service,INFO,Request processed successfully,197,0
+payment-service,INFO,Order status fetched from database,102,0
+payment-service,INFO,Cache hit for user profile,247,0
+order-service,INFO,User session verified,211,0
+payment-service,INFO,Health check passed,320,0
+notification-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",21703,1
+notification-service,WARN,"Cache miss, falling back to database query",616,0
+order-service,INFO,Request processed successfully,185,0
+notification-service,INFO,Token refreshed cleanly,325,0
+order-service,INFO,Health check passed,306,0
+auth-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,6783,1
+notification-service,INFO,Request processed successfully,78,0
+order-service,INFO,Order status fetched from database,246,0
+auth-service,INFO,Request processed successfully,81,0
+auth-service,INFO,Token refreshed cleanly,211,0
+order-service,INFO,Order status fetched from database,28,0
+order-service,WARN,"Slow response from downstream API, retry attempted",923,0
+order-service,INFO,User session verified,172,0
+notification-service,INFO,Cache hit for user profile,278,0
+order-service,INFO,Health check passed,315,0
+notification-service,INFO,Request processed successfully,16,0
+auth-service,INFO,User session verified,73,0
+notification-service,INFO,Cache hit for user profile,297,0
+auth-service,CRITICAL,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",4707,1
+payment-service,INFO,Token refreshed cleanly,55,0
+auth-service,INFO,Order status fetched from database,209,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,791,0
+payment-service,INFO,Order status fetched from database,138,0
+order-service,INFO,Request processed successfully,248,0
+auth-service,INFO,Request processed successfully,257,0
+notification-service,ERROR,"FATAL: Unhandled exception in OrderController, circuit breaker opened",4572,1
+auth-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,25974,1
+payment-service,INFO,Health check passed,110,0
+notification-service,INFO,Token refreshed cleanly,346,0
+order-service,WARN,Response delayed slightly above 500ms threshold,524,0
+payment-service,INFO,Token refreshed cleanly,244,0
+notification-service,INFO,Cache hit for user profile,132,0
+order-service,INFO,Order status fetched from database,117,0
+notification-service,WARN,"Cache miss, falling back to database query",833,0
+notification-service,WARN,"Cache miss, falling back to database query",766,0
+auth-service,INFO,User session verified,206,0
+auth-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,29647,1
+payment-service,CRITICAL,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",25856,1
+order-service,INFO,Health check passed,18,0
+auth-service,INFO,Token refreshed cleanly,147,0
+auth-service,INFO,Health check passed,214,0
+order-service,INFO,Order status fetched from database,145,0
+notification-service,INFO,Order status fetched from database,114,0
+order-service,INFO,Token refreshed cleanly,319,0
+notification-service,INFO,Token refreshed cleanly,178,0
+payment-service,INFO,User session verified,60,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",468,0
+notification-service,INFO,Request processed successfully,326,0
+order-service,ERROR,"FATAL: Unhandled exception in OrderController, circuit breaker opened",19869,1
+auth-service,INFO,Order status fetched from database,309,0
+order-service,INFO,User session verified,335,0
+auth-service,INFO,Health check passed,239,0
+notification-service,INFO,Request processed successfully,82,0
+payment-service,INFO,Cache hit for user profile,34,0
+auth-service,INFO,Order status fetched from database,211,0
+order-service,INFO,Order status fetched from database,110,0
+notification-service,INFO,Request processed successfully,218,0
+auth-service,INFO,User session verified,342,0
+notification-service,WARN,"Cache miss, falling back to database query",705,0
+auth-service,INFO,Order status fetched from database,142,0
+order-service,INFO,Order status fetched from database,164,0
+auth-service,INFO,Order status fetched from database,103,0
+payment-service,CRITICAL,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,7808,1
+notification-service,INFO,Token refreshed cleanly,345,0
+auth-service,INFO,Request processed successfully,288,0
+notification-service,INFO,Order status fetched from database,207,0
+auth-service,INFO,User session verified,149,0
+notification-service,ERROR,"FATAL: Unhandled exception in OrderController, circuit breaker opened",20341,1
+order-service,INFO,Order status fetched from database,289,0
+auth-service,INFO,Request processed successfully,273,0
+notification-service,INFO,Token refreshed cleanly,32,0
+order-service,INFO,Token refreshed cleanly,276,0
+order-service,INFO,Token refreshed cleanly,55,0
+order-service,INFO,User session verified,135,0
+auth-service,INFO,Token refreshed cleanly,87,0
+payment-service,INFO,Health check passed,273,0
+order-service,INFO,Token refreshed cleanly,321,0
+notification-service,INFO,Order status fetched from database,195,0
+order-service,INFO,Health check passed,20,0
+notification-service,INFO,Health check passed,63,0
+payment-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,16447,1
+order-service,INFO,Cache hit for user profile,61,0
+order-service,INFO,Cache hit for user profile,72,0
+notification-service,INFO,User session verified,96,0
+payment-service,INFO,User session verified,110,0
+notification-service,INFO,Request processed successfully,100,0
+payment-service,ERROR,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",21153,1
+auth-service,INFO,Health check passed,123,0
+payment-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,20512,1
+payment-service,INFO,Request processed successfully,229,0
+notification-service,INFO,Request processed successfully,222,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,432,0
+notification-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,4610,1
+payment-service,INFO,Request processed successfully,305,0
+payment-service,INFO,Request processed successfully,149,0
+order-service,INFO,Token refreshed cleanly,304,0
+auth-service,INFO,Cache hit for user profile,44,0
+notification-service,INFO,Token refreshed cleanly,161,0
+payment-service,INFO,Order status fetched from database,267,0
+auth-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,24603,1
+auth-service,INFO,User session verified,312,0
+order-service,INFO,Cache hit for user profile,43,0
+payment-service,INFO,Cache hit for user profile,303,0
+notification-service,INFO,Token refreshed cleanly,319,0
+notification-service,INFO,Token refreshed cleanly,206,0
+order-service,INFO,Health check passed,35,0
+payment-service,WARN,"Cache miss, falling back to database query",647,0
+order-service,INFO,Health check passed,76,0
+payment-service,INFO,User session verified,290,0
+order-service,INFO,Order status fetched from database,347,0
+order-service,INFO,Order status fetched from database,310,0
+notification-service,INFO,Order status fetched from database,71,0
+notification-service,INFO,User session verified,287,0
+auth-service,INFO,Cache hit for user profile,84,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,485,0
+order-service,INFO,Cache hit for user profile,204,0
+auth-service,INFO,Cache hit for user profile,314,0
+order-service,ERROR,OutOfMemoryError: Java heap space exhausted during batch job,10799,1
+order-service,INFO,Cache hit for user profile,173,0
+auth-service,INFO,Health check passed,277,0
+notification-service,INFO,Health check passed,283,0
+payment-service,INFO,Request processed successfully,237,0
+payment-service,INFO,Order status fetched from database,239,0
+payment-service,INFO,Health check passed,145,0
+payment-service,INFO,Cache hit for user profile,308,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,916,0
+payment-service,INFO,Order status fetched from database,193,0
+order-service,INFO,Order status fetched from database,22,0
+payment-service,INFO,Cache hit for user profile,72,0
+notification-service,INFO,Token refreshed cleanly,115,0
+auth-service,INFO,Token refreshed cleanly,90,0
+order-service,WARN,Response delayed slightly above 500ms threshold,603,0
+order-service,INFO,User session verified,134,0
+payment-service,INFO,User session verified,297,0
+notification-service,INFO,Health check passed,314,0
+order-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,3432,1
+payment-service,INFO,Order status fetched from database,75,0
+payment-service,INFO,Order status fetched from database,346,0
+auth-service,INFO,User session verified,271,0
+payment-service,INFO,Order status fetched from database,274,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,485,0
+order-service,WARN,Response delayed slightly above 500ms threshold,690,0
+notification-service,INFO,Health check passed,248,0
+order-service,INFO,Health check passed,266,0
+notification-service,INFO,Request processed successfully,39,0
+order-service,INFO,Cache hit for user profile,33,0
+notification-service,INFO,User session verified,282,0
+auth-service,INFO,Request processed successfully,216,0
+payment-service,INFO,Request processed successfully,102,0
+payment-service,WARN,"Slow response from downstream API, retry attempted",405,0
+order-service,INFO,Order status fetched from database,246,0
+order-service,INFO,Health check passed,167,0
+payment-service,WARN,"Cache miss, falling back to database query",793,0
+notification-service,INFO,Token refreshed cleanly,191,0
+order-service,INFO,Order status fetched from database,273,0
+auth-service,WARN,"Cache miss, falling back to database query",620,0
+order-service,INFO,Health check passed,125,0
+notification-service,INFO,User session verified,22,0
+auth-service,INFO,Cache hit for user profile,28,0
+payment-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,23580,1
+order-service,INFO,Order status fetched from database,111,0
+order-service,INFO,Request processed successfully,341,0
+notification-service,INFO,User session verified,88,0
+order-service,INFO,Order status fetched from database,303,0
+payment-service,INFO,Order status fetched from database,244,0
+notification-service,INFO,Health check passed,190,0
+payment-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,14407,1
+notification-service,INFO,User session verified,139,0
+order-service,WARN,"Slow response from downstream API, retry attempted",810,0
+order-service,INFO,Cache hit for user profile,119,0
+notification-service,INFO,User session verified,329,0
+notification-service,INFO,Cache hit for user profile,17,0
+payment-service,INFO,User session verified,121,0
+payment-service,WARN,"Cache miss, falling back to database query",855,0
+payment-service,INFO,User session verified,27,0
+notification-service,WARN,"Cache miss, falling back to database query",609,0
+auth-service,INFO,Request processed successfully,106,0
+payment-service,WARN,"Cache miss, falling back to database query",424,0
+auth-service,INFO,User session verified,125,0
+payment-service,WARN,"Slow response from downstream API, retry attempted",645,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",437,0
+order-service,INFO,Health check passed,197,0
+notification-service,INFO,Cache hit for user profile,83,0
+order-service,INFO,Cache hit for user profile,161,0
+notification-service,INFO,Cache hit for user profile,142,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,594,0
+notification-service,INFO,Token refreshed cleanly,64,0
+auth-service,INFO,Order status fetched from database,125,0
+auth-service,INFO,Token refreshed cleanly,26,0
+notification-service,WARN,Response delayed slightly above 500ms threshold,874,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",703,0
+payment-service,INFO,Health check passed,129,0
+order-service,INFO,Token refreshed cleanly,203,0
+notification-service,INFO,Order status fetched from database,262,0
+payment-service,INFO,Health check passed,18,0
+notification-service,INFO,User session verified,346,0
+auth-service,INFO,Request processed successfully,123,0
+auth-service,INFO,Token refreshed cleanly,326,0
+auth-service,WARN,"Cache miss, falling back to database query",898,0
+auth-service,INFO,Cache hit for user profile,190,0
+auth-service,INFO,Request processed successfully,282,0
+notification-service,INFO,Request processed successfully,52,0
+payment-service,INFO,Token refreshed cleanly,109,0
+notification-service,INFO,User session verified,81,0
+order-service,INFO,Token refreshed cleanly,184,0
+auth-service,INFO,Health check passed,88,0
+order-service,INFO,Order status fetched from database,108,0
+order-service,WARN,"Cache miss, falling back to database query",797,0
+auth-service,ERROR,"FATAL: Unhandled exception in OrderController, circuit breaker opened",6909,1
+order-service,INFO,Order status fetched from database,61,0
+payment-service,INFO,Request processed successfully,173,0
+auth-service,INFO,User session verified,267,0
+auth-service,INFO,Cache hit for user profile,97,0
+auth-service,INFO,Request processed successfully,235,0
+order-service,WARN,Response delayed slightly above 500ms threshold,800,0
+payment-service,INFO,Token refreshed cleanly,165,0
+order-service,INFO,Order status fetched from database,332,0
+order-service,INFO,User session verified,148,0
+payment-service,INFO,Request processed successfully,206,0
+payment-service,INFO,Request processed successfully,299,0
+notification-service,INFO,Cache hit for user profile,279,0
+payment-service,CRITICAL,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,6621,1
+notification-service,INFO,Token refreshed cleanly,16,0
+order-service,INFO,Health check passed,94,0
+notification-service,INFO,Cache hit for user profile,266,0
+auth-service,INFO,Cache hit for user profile,243,0
+notification-service,INFO,Cache hit for user profile,47,0
+auth-service,INFO,Order status fetched from database,304,0
+payment-service,INFO,Token refreshed cleanly,87,0
+auth-service,INFO,Health check passed,61,0
+auth-service,INFO,Request processed successfully,164,0
+order-service,INFO,User session verified,37,0
+payment-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,24933,1
+auth-service,INFO,Token refreshed cleanly,235,0
+payment-service,INFO,Order status fetched from database,104,0
+auth-service,INFO,Request processed successfully,116,0
+notification-service,INFO,Token refreshed cleanly,83,0
+order-service,INFO,Health check passed,145,0
+notification-service,INFO,Cache hit for user profile,338,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",542,0
+payment-service,INFO,Token refreshed cleanly,334,0
+auth-service,INFO,Token refreshed cleanly,112,0
+order-service,INFO,Order status fetched from database,231,0
+auth-service,INFO,Token refreshed cleanly,243,0
+payment-service,INFO,Request processed successfully,166,0
+auth-service,INFO,Request processed successfully,286,0
+payment-service,INFO,Token refreshed cleanly,126,0
+notification-service,INFO,Cache hit for user profile,243,0
+auth-service,WARN,"Cache miss, falling back to database query",763,0
+auth-service,INFO,Cache hit for user profile,195,0
+auth-service,ERROR,OutOfMemoryError: Java heap space exhausted during batch job,23428,1
+order-service,INFO,Request processed successfully,27,0
+payment-service,INFO,Cache hit for user profile,348,0
+payment-service,ERROR,"FATAL: Unhandled exception in OrderController, circuit breaker opened",3431,1
+order-service,INFO,User session verified,76,0
+auth-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,24698,1
+auth-service,INFO,Request processed successfully,38,0
+notification-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",23848,1
+notification-service,WARN,"Slow response from downstream API, retry attempted",778,0
+auth-service,WARN,Response delayed slightly above 500ms threshold,389,0
+auth-service,ERROR,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,29631,1
+auth-service,INFO,Order status fetched from database,175,0
+order-service,ERROR,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",12528,1
+auth-service,ERROR,OutOfMemoryError: Java heap space exhausted during batch job,23390,1
+payment-service,INFO,Request processed successfully,34,0
+notification-service,INFO,Order status fetched from database,63,0
+auth-service,INFO,Health check passed,23,0
+payment-service,INFO,Order status fetched from database,269,0
+payment-service,WARN,"Cache miss, falling back to database query",442,0
+order-service,INFO,Order status fetched from database,287,0
+notification-service,INFO,Token refreshed cleanly,154,0
+auth-service,CRITICAL,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,29478,1
+auth-service,INFO,Token refreshed cleanly,279,0
+order-service,INFO,Request processed successfully,100,0
+payment-service,CRITICAL,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,11591,1
+order-service,INFO,Order status fetched from database,111,0
+order-service,INFO,Token refreshed cleanly,241,0
+payment-service,INFO,Health check passed,71,0
+payment-service,INFO,Cache hit for user profile,48,0
+auth-service,INFO,Request processed successfully,95,0
+payment-service,INFO,Health check passed,315,0
+order-service,INFO,Token refreshed cleanly,59,0
+auth-service,INFO,User session verified,283,0
+payment-service,INFO,Cache hit for user profile,186,0
+order-service,INFO,Order status fetched from database,27,0
+auth-service,INFO,Request processed successfully,106,0
+order-service,CRITICAL,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,21643,1
+auth-service,CRITICAL,OutOfMemoryError: Java heap space exhausted during batch job,4255,1
+auth-service,INFO,Cache hit for user profile,333,0
+notification-service,INFO,Token refreshed cleanly,73,0
+order-service,INFO,Health check passed,289,0
+payment-service,INFO,Health check passed,334,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",515,0
+auth-service,INFO,User session verified,25,0
+order-service,WARN,"Slow response from downstream API, retry attempted",610,0
+order-service,INFO,Order status fetched from database,197,0
+payment-service,INFO,Cache hit for user profile,268,0
+notification-service,WARN,"Cache miss, falling back to database query",431,0
+notification-service,INFO,Token refreshed cleanly,349,0
+payment-service,WARN,"Slow response from downstream API, retry attempted",473,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",910,0
+order-service,INFO,Health check passed,161,0
+payment-service,ERROR,"FATAL: Unhandled exception in OrderController, circuit breaker opened",5299,1
+notification-service,WARN,"Slow response from downstream API, retry attempted",933,0
+payment-service,INFO,Health check passed,217,0
+notification-service,INFO,Cache hit for user profile,312,0
+order-service,INFO,Cache hit for user profile,107,0
+auth-service,CRITICAL,Database connection pool exhausted: HikariPool-1 timeout after 30000ms,7652,1
+payment-service,INFO,Order status fetched from database,112,0
+auth-service,INFO,Cache hit for user profile,140,0
+auth-service,INFO,Cache hit for user profile,240,0
+auth-service,INFO,Health check passed,125,0
+payment-service,CRITICAL,"FATAL: Unhandled exception in OrderController, circuit breaker opened",3564,1
+auth-service,INFO,Cache hit for user profile,204,0
+order-service,INFO,User session verified,238,0
+auth-service,INFO,Cache hit for user profile,304,0
+order-service,INFO,Health check passed,247,0
+payment-service,INFO,Request processed successfully,15,0
+notification-service,ERROR,NullPointerException in PaymentProcessor.chargeCard(): gatewayToken is null,6987,1
+order-service,WARN,"Cache miss, falling back to database query",745,0
+notification-service,INFO,Request processed successfully,111,0
+payment-service,INFO,Token refreshed cleanly,188,0
+auth-service,INFO,Token refreshed cleanly,331,0
+auth-service,WARN,"Slow response from downstream API, retry attempted",588,0
+order-service,WARN,"Slow response from downstream API, retry attempted",794,0
+notification-service,WARN,"Slow response from downstream API, retry attempted",395,0
+order-service,WARN,"Cache miss, falling back to database query",850,0
+payment-service,INFO,Token refreshed cleanly,288,0
+notification-service,INFO,Token refreshed cleanly,184,0
+notification-service,WARN,"Cache miss, falling back to database query",674,0
+order-service,CRITICAL,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",8882,1
+auth-service,WARN,Response delayed slightly above 500ms threshold,388,0
+notification-service,INFO,User session verified,235,0
+payment-service,INFO,Request processed successfully,241,0
+auth-service,INFO,Cache hit for user profile,290,0
+auth-service,INFO,Health check passed,165,0
+auth-service,ERROR,"FATAL: Unhandled exception in OrderController, circuit breaker opened",11541,1
+payment-service,INFO,Request processed successfully,120,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,568,0
+auth-service,INFO,Cache hit for user profile,249,0
+notification-service,INFO,Request processed successfully,246,0
+order-service,WARN,"Slow response from downstream API, retry attempted",445,0
+notification-service,INFO,User session verified,317,0
+auth-service,ERROR,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",15461,1
+notification-service,CRITICAL,"CRITICAL: Payment gateway unreachable, transaction failed with timeout",23161,1
+auth-service,INFO,Health check passed,176,0
+payment-service,INFO,Health check passed,164,0
+payment-service,INFO,Cache hit for user profile,245,0
+payment-service,INFO,User session verified,327,0
+payment-service,INFO,Cache hit for user profile,42,0
+notification-service,INFO,User session verified,266,0
+payment-service,INFO,Order status fetched from database,221,0
+payment-service,WARN,Response delayed slightly above 500ms threshold,863,0
+payment-service,INFO,Request processed successfully,92,0
+order-service,INFO,Cache hit for user profile,301,0
