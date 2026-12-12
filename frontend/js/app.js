@@ -218,7 +218,7 @@ function renderLogs() {
     }
 
     tbody.innerHTML = filtered.map((log) => {
-        const isAnomaly = log.isAnomaly ?? log.anomaly ?? false;
+        const isAnomaly = log.anomalyDetected ?? log.isAnomaly ?? log.anomaly ?? false;
         const anomalyBadge = isAnomaly
             ? `<span class="badge badge-CRITICAL">ANOMALY</span>`
             : `<span class="badge badge-INFO">NORMAL</span>`;
