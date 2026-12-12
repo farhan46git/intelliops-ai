@@ -26,16 +26,19 @@ public class LogService {
     private final MonitoredServiceRepository serviceRepository;
     private final AnomalyResultRepository anomalyResultRepository;
     private final MlClientService mlClientService;
+    private final IncidentService incidentService;
 
     public LogService(
             ApplicationLogRepository logRepository,
             MonitoredServiceRepository serviceRepository,
             AnomalyResultRepository anomalyResultRepository,
-            MlClientService mlClientService) {
+            MlClientService mlClientService,
+            IncidentService incidentService) {
         this.logRepository = logRepository;
         this.serviceRepository = serviceRepository;
         this.anomalyResultRepository = anomalyResultRepository;
         this.mlClientService = mlClientService;
+        this.incidentService = incidentService;
     }
 
     @Transactional
@@ -64,15 +67,23 @@ public class LogService {
                 savedLog.getResponseTimeMs()
         );
 
+        boolean isAnomaly = false;
         AnomalyResult savedAnomaly = null;
         if (mlOpt.isPresent()) {
             MlAnalyzeResponse ml = mlOpt.get();
+            isAnomaly = Boolean.TRUE.equals(ml.getIsAnomaly());
+
             AnomalyResult anomaly = new AnomalyResult();
             anomaly.setLog(savedLog);
-            anomaly.setIsAnomaly(Boolean.TRUE.equals(ml.getIsAnomaly()));
+            anomaly.setIsAnomaly(isAnomaly);
             anomaly.setAnomalyScore(ml.getAnomalyScore() != null ? ml.getAnomalyScore() : 0.0);
             anomaly.setModelVersion(ml.getModelVersion() != null ? ml.getModelVersion() : "unknown");
             savedAnomaly = anomalyResultRepository.save(anomaly);
+        }
+
+        // Auto-create Incident if anomaly or high severity error
+        if (isAnomaly || "ERROR".equals(resolvedLevel) || "CRITICAL".equals(resolvedLevel)) {
+            incidentService.createAutoIncident(savedLog, isAnomaly);
         }
 
         return LogResponse.fromEntity(savedLog, savedAnomaly);

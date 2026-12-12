@@ -1,5 +1,6 @@
 package com.intelliops.service;
 
+import com.intelliops.dto.AiExplainResponse;
 import com.intelliops.dto.MlAnalyzeRequest;
 import com.intelliops.dto.MlAnalyzeResponse;
 import java.util.Optional;
@@ -21,7 +22,7 @@ public class MlClientService {
     public MlClientService(@Value("${ml.service.url}") String mlServiceUrl) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(3000);
-        factory.setReadTimeout(5000);
+        factory.setReadTimeout(8000);
 
         this.restClient = RestClient.builder()
                 .baseUrl(mlServiceUrl)
@@ -52,6 +53,33 @@ public class MlClientService {
             return Optional.ofNullable(response);
         } catch (Exception ex) {
             logger.warn("Python ML service unavailable or failed: {}", ex.getMessage());
+            return Optional.empty();
+        }
+    }
+
+    public Optional<AiExplainResponse> explainError(
+            String serviceName,
+            String logLevel,
+            String message,
+            Integer responseTimeMs) {
+        try {
+            MlAnalyzeRequest payload = new MlAnalyzeRequest(
+                    serviceName,
+                    logLevel,
+                    message,
+                    responseTimeMs != null ? responseTimeMs : 0
+            );
+
+            AiExplainResponse response = restClient.post()
+                    .uri("/api/ai/explain-error")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(payload)
+                    .retrieve()
+                    .body(AiExplainResponse.class);
+
+            return Optional.ofNullable(response);
+        } catch (Exception ex) {
+            logger.warn("Python AI explain service unavailable or failed: {}", ex.getMessage());
             return Optional.empty();
         }
     }
