@@ -1,16 +1,19 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 class AiExplainRequest(BaseModel):
-    service_name: str = Field(..., min_length=1)
-    log_level: str = Field(..., min_length=1)
-    message: str = Field(..., min_length=1)
-    response_time_ms: int = Field(default=0, ge=0)
+    service_name: str
+    log_level: str
+    message: str
+    response_time_ms: int = 0
 
 
 class AiExplainResponse(BaseModel):
     error_explanation: str
     summary: str
     suggested_steps: str
+    error_category: str = "GENERAL_ERROR"
+    suggested_severity: str = "MEDIUM"
+    analysis_source: str = "FALLBACK"
     model_used: str
-    disclaimer: str = "AI-generated suggestion only; verify logs and metrics before applying production fixes."
+    disclaimer: str

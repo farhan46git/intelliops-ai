@@ -26,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class IncidentService {
 
     private static final Set<String> VALID_STATUSES = Set.of("OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED");
+    private static final Set<String> VALID_SEVERITIES = Set.of("LOW", "MEDIUM", "HIGH", "CRITICAL");
 
     private final IncidentRepository incidentRepository;
     private final AiAnalysisRepository aiAnalysisRepository;
@@ -48,8 +49,23 @@ public class IncidentService {
 
     @Transactional
     public Incident createAutoIncident(ApplicationLog log, boolean isAnomaly) {
-        String severity = resolveSeverity(log.getLogLevel(), isAnomaly);
         String serviceName = log.getService().getServiceName();
+
+        // 1. Fetch AI explanation & suggested severity first (with safe fallback)
+        Optional<AiExplainResponse> aiOpt = mlClientService.explainError(
+                serviceName,
+                log.getLogLevel(),
+                log.getMessage(),
+                log.getResponseTimeMs()
+        );
+
+        String severity = resolveSeverity(
+                log.getLogLevel(),
+                log.getMessage(),
+                isAnomaly,
+                aiOpt.orElse(null)
+        );
+
         String rawTitle = "[" + severity + "] " + serviceName + ": " + log.getMessage();
         String title = rawTitle.length() > 200 ? rawTitle.substring(0, 197) + "..." : rawTitle;
 
@@ -72,22 +88,21 @@ public class IncidentService {
                 : "Auto-created from " + log.getLogLevel() + " log");
         historyRepository.save(history);
 
-        // Fetch AI explanation from Python service
-        Optional<AiExplainResponse> aiOpt = mlClientService.explainError(
-                serviceName,
-                log.getLogLevel(),
-                log.getMessage(),
-                log.getResponseTimeMs()
-        );
-
         if (aiOpt.isPresent()) {
             AiExplainResponse ai = aiOpt.get();
+            String source = ai.getAnalysisSource() != null ? ai.getAnalysisSource() : "FALLBACK";
+            String model = ai.getModelUsed() != null ? ai.getModelUsed() : "unknown";
+            String modelLabel = source + " | " + model;
+            if (modelLabel.length() > 100) {
+                modelLabel = modelLabel.substring(0, 100);
+            }
+
             AiAnalysis analysis = new AiAnalysis();
             analysis.setIncident(savedIncident);
             analysis.setErrorExplanation(ai.getErrorExplanation());
             analysis.setSummary(ai.getSummary());
             analysis.setSuggestedSteps(ai.getSuggestedSteps());
-            analysis.setModelUsed(ai.getModelUsed());
+            analysis.setModelUsed(modelLabel);
             aiAnalysisRepository.save(analysis);
         }
 
@@ -183,12 +198,23 @@ public class IncidentService {
         return result;
     }
 
-    private String resolveSeverity(String logLevel, boolean isAnomaly) {
+    private String resolveSeverity(String logLevel, String message, boolean isAnomaly, AiExplainResponse ai) {
+        if (ai != null && ai.getSuggestedSeverity() != null) {
+            String aiSev = ai.getSuggestedSeverity().trim().toUpperCase();
+            if (VALID_SEVERITIES.contains(aiSev)) {
+                return aiSev;
+            }
+        }
+        String msgLower = message != null ? message.toLowerCase() : "";
+        if (msgLower.contains("401") || msgLower.contains("invalidcredentials")
+                || msgLower.contains("unauthorized") || msgLower.contains("404")) {
+            return "LOW";
+        }
         if ("CRITICAL".equalsIgnoreCase(logLevel)) {
             return "CRITICAL";
         }
         if ("ERROR".equalsIgnoreCase(logLevel)) {
-            return "HIGH";
+            return isAnomaly ? "HIGH" : "MEDIUM";
         }
         return isAnomaly ? "MEDIUM" : "LOW";
     }
