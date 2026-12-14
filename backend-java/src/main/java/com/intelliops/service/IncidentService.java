@@ -24,8 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class IncidentService {
-
-    private static final Set<String> VALID_STATUSES = Set.of("OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED");
+    private static final Set<String> VALID_STATUSES = Set.of("OPEN", "ACKNOWLEDGED", "IN_PROGRESS", "RESOLVED", "CLOSED");
     private static final Set<String> VALID_SEVERITIES = Set.of("LOW", "MEDIUM", "HIGH", "CRITICAL");
 
     private final IncidentRepository incidentRepository;
