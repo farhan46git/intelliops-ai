@@ -6,11 +6,11 @@ let allIncidents = [];
 let allLogs = [];
 let selectedIncidentId = null;
 
-// DOM Elements
 const loginView = document.getElementById("loginView");
 const dashboardView = document.getElementById("dashboardView");
 const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
+const dashboardError = document.getElementById("dashboardError");
 const userDisplay = document.getElementById("userDisplay");
 
 const incidentModal = document.getElementById("incidentModal");
@@ -53,7 +53,14 @@ async function apiFetch(path, options = {}) {
     }
     if (!res.ok) {
         const text = await res.text();
-        throw new Error(text || `Request failed (${res.status})`);
+        let errMsg = `Request failed (${res.status})`;
+        try {
+            const parsed = JSON.parse(text);
+            errMsg = parsed.message || parsed.error || errMsg;
+        } catch (_) {
+            if (text) errMsg = text;
+        }
+        throw new Error(errMsg);
     }
     if (res.status === 204) return null;
     return res.json();
@@ -77,7 +84,6 @@ function logout() {
     loginView.classList.remove("hidden");
 }
 
-// Login Handler
 loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     loginError.classList.add("hidden");
@@ -111,8 +117,8 @@ loginForm.addEventListener("submit", async (e) => {
 document.getElementById("logoutBtn").addEventListener("click", logout);
 document.getElementById("refreshBtn").addEventListener("click", loadAllData);
 
-// Load Dashboard Data
 async function loadAllData() {
+    dashboardError.classList.add("hidden");
     try {
         const [stats, incidents, logs] = await Promise.all([
             apiFetch("/api/dashboard/stats"),
@@ -125,7 +131,8 @@ async function loadAllData() {
         renderIncidents();
         renderLogs();
     } catch (err) {
-        console.error("Dashboard load failed:", err);
+        dashboardError.textContent = `Could not refresh dashboard: ${err.message}`;
+        dashboardError.classList.remove("hidden");
     }
 }
 
@@ -170,7 +177,6 @@ function renderBarChart(containerId, items, total) {
     }).join("");
 }
 
-// Render Incidents
 function renderIncidents() {
     const filter = document.getElementById("incidentStatusFilter").value;
     const filtered = filter === "ALL"
@@ -183,22 +189,26 @@ function renderIncidents() {
         return;
     }
 
-    tbody.innerHTML = filtered.map((inc) => `
-        <tr>
-            <td>#${inc.id}</td>
-            <td>${escapeHtml(inc.serviceName || "-")}</td>
-            <td>${escapeHtml(inc.title || "-")}</td>
-            <td><span class="badge badge-${escapeHtml(inc.severity)}">${escapeHtml(inc.severity)}</span></td>
-            <td><span class="badge badge-${escapeHtml(inc.status)}">${escapeHtml(inc.status)}</span></td>
-            <td>${formatDate(inc.createdAt)}</td>
-            <td>
-                <button class="btn btn-secondary" onclick="openIncidentModal(${inc.id})">Inspect / Update</button>
-            </td>
-        </tr>
-    `).join("");
+    tbody.innerHTML = filtered.map((inc) => {
+        const countBadge = (inc.occurrenceCount && inc.occurrenceCount > 1)
+            ? ` <span class="badge badge-WARN">x${inc.occurrenceCount}</span>`
+            : "";
+        return `
+            <tr>
+                <td>#${inc.id}</td>
+                <td>${escapeHtml(inc.serviceName || "-")}</td>
+                <td>${escapeHtml(inc.title || "-")}${countBadge}</td>
+                <td><span class="badge badge-${escapeHtml(inc.severity)}">${escapeHtml(inc.severity)}</span></td>
+                <td><span class="badge badge-${escapeHtml(inc.status)}">${escapeHtml(inc.status)}</span></td>
+                <td>${formatDate(inc.createdAt)}</td>
+                <td>
+                    <button class="btn btn-secondary" onclick="openIncidentModal(${inc.id})">Inspect / Update</button>
+                </td>
+            </tr>
+        `;
+    }).join("");
 }
 
-// Render Logs
 function renderLogs() {
     const keyword = document.getElementById("logSearchInput").value.trim().toLowerCase();
     const level = document.getElementById("logLevelFilter").value;
@@ -240,11 +250,12 @@ document.getElementById("incidentStatusFilter").addEventListener("change", rende
 document.getElementById("logLevelFilter").addEventListener("change", renderLogs);
 document.getElementById("logSearchInput").addEventListener("input", renderLogs);
 
-// Ingest New Log
 document.getElementById("ingestLogForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const statusEl = document.getElementById("ingestStatus");
+    const sendBtn = document.getElementById("sendLogBtn");
     statusEl.classList.add("hidden");
+    statusEl.classList.remove("error-text");
 
     const payload = {
         serviceName: document.getElementById("logService").value.trim(),
@@ -252,6 +263,9 @@ document.getElementById("ingestLogForm").addEventListener("submit", async (e) =>
         sourceIp: document.getElementById("logIp").value.trim(),
         responseTimeMs: Number(document.getElementById("logLatency").value)
     };
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Analyzing...";
 
     try {
         const created = await apiFetch("/api/logs", {
@@ -263,19 +277,32 @@ document.getElementById("ingestLogForm").addEventListener("submit", async (e) =>
         document.getElementById("logMessage").value = "";
         await loadAllData();
     } catch (err) {
-        alert("Failed to ingest log: " + err.message);
+        statusEl.textContent = `Failed to ingest log: ${err.message}`;
+        statusEl.classList.add("error-text");
+        statusEl.classList.remove("hidden");
+    } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send Log";
     }
 });
 
-// Incident Modal & Audit History
 window.openIncidentModal = async function (incidentId) {
     const inc = allIncidents.find((i) => i.id === incidentId);
     if (!inc) return;
 
     selectedIncidentId = incidentId;
     document.getElementById("modalTitle").textContent = `Incident #${inc.id}: ${inc.title}`;
+
+    const metaParts = [];
+    if (inc.aiErrorCategory) metaParts.push(`Category: ${inc.aiErrorCategory}`);
+    if (inc.aiConfidenceLevel) metaParts.push(`Confidence: ${inc.aiConfidenceLevel}`);
+    metaParts.push(`Occurrences: ${inc.occurrenceCount || 1}`);
+    document.getElementById("modalAiMeta").textContent = metaParts.join(" | ");
+
     document.getElementById("modalAiExplanation").textContent =
         inc.aiExplanation || "No AI explanation available for this incident.";
+    document.getElementById("modalSeverityReason").textContent =
+        inc.aiSeverityJustification ? `Severity Justification: ${inc.aiSeverityJustification}` : "";
     document.getElementById("modalAiSteps").textContent =
         inc.aiSuggestedSteps || "No suggested steps available.";
     document.getElementById("modalAiModel").textContent =
@@ -329,15 +356,15 @@ updateIncidentForm.addEventListener("submit", async (e) => {
     }
 });
 
-// Export CSV Report
 document.getElementById("exportCsvBtn").addEventListener("click", () => {
-    const header = ["ID", "Service", "Title", "Severity", "Status", "CreatedAt"];
+    const header = ["ID", "Service", "Title", "Severity", "Status", "Occurrences", "CreatedAt"];
     const rows = allIncidents.map((i) => [
         i.id,
         `"${(i.serviceName || "").replace(/"/g, '""')}"`,
         `"${(i.title || "").replace(/"/g, '""')}"`,
         i.severity,
         i.status,
+        i.occurrenceCount || 1,
         i.createdAt
     ].join(","));
 
@@ -351,12 +378,10 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
     URL.revokeObjectURL(url);
 });
 
-// Print Report
 document.getElementById("printReportBtn").addEventListener("click", () => {
     window.print();
 });
 
-// Boot
 if (getToken()) {
     showDashboard();
 }

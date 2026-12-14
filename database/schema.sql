@@ -53,15 +53,18 @@ CREATE TABLE IF NOT EXISTS incidents (
     log_id BIGINT,
     assigned_to BIGINT,
     title VARCHAR(200) NOT NULL,
+    fingerprint VARCHAR(64),
     description TEXT,
     severity VARCHAR(20) NOT NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'OPEN',
+    occurrence_count INT NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_incident_service FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE,
     CONSTRAINT fk_incident_log FOREIGN KEY (log_id) REFERENCES application_logs(id) ON DELETE SET NULL,
     CONSTRAINT fk_incident_user FOREIGN KEY (assigned_to) REFERENCES users(id) ON DELETE SET NULL,
-    INDEX idx_incidents_status_severity (status, severity)
+    INDEX idx_incidents_status_severity (status, severity),
+    INDEX idx_incidents_service_fingerprint (service_id, fingerprint, status)
 );
 
 -- 6. AI Analyses Table (LLM se aaya explanation aur suggested steps)
@@ -70,6 +73,9 @@ CREATE TABLE IF NOT EXISTS ai_analyses (
     incident_id BIGINT NOT NULL UNIQUE,
     error_explanation TEXT NOT NULL,
     summary TEXT NOT NULL,
+    error_category VARCHAR(60),
+    confidence_level VARCHAR(20),
+    severity_justification VARCHAR(255),
     suggested_steps TEXT NOT NULL,
     model_used VARCHAR(80) NOT NULL,
     generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

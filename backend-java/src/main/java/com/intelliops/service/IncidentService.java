@@ -13,6 +13,7 @@ import com.intelliops.repository.AiAnalysisRepository;
 import com.intelliops.repository.IncidentHistoryRepository;
 import com.intelliops.repository.IncidentRepository;
 import com.intelliops.repository.UserRepository;
+import com.intelliops.util.LogSanitizer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,8 +25,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class IncidentService {
-    private static final Set<String> VALID_STATUSES = Set.of("OPEN", "ACKNOWLEDGED", "IN_PROGRESS", "RESOLVED", "CLOSED");
-    private static final Set<String> VALID_SEVERITIES = Set.of("LOW", "MEDIUM", "HIGH", "CRITICAL");
+
+    private static final Set<String> VALID_STATUSES = Set.of(
+            "OPEN", "ACKNOWLEDGED", "IN_PROGRESS", "RESOLVED", "CLOSED");
+    private static final List<String> ACTIVE_STATUSES = List.of(
+            "OPEN", "ACKNOWLEDGED", "IN_PROGRESS");
+    private static final Set<String> VALID_SEVERITIES = Set.of(
+            "LOW", "MEDIUM", "HIGH", "CRITICAL");
 
     private final IncidentRepository incidentRepository;
     private final AiAnalysisRepository aiAnalysisRepository;
@@ -49,13 +55,22 @@ public class IncidentService {
     @Transactional
     public Incident createAutoIncident(ApplicationLog log, boolean isAnomaly) {
         String serviceName = log.getService().getServiceName();
+        String fingerprint = LogSanitizer.computeFingerprint(serviceName, log.getMessage());
 
-        // 1. Fetch AI explanation & suggested severity first (with safe fallback)
+        Optional<Incident> existingOpt = incidentRepository
+                .findFirstByServiceIdAndFingerprintAndStatusInOrderByCreatedAtDesc(
+                        log.getService().getId(), fingerprint, ACTIVE_STATUSES);
+
+        if (existingOpt.isPresent()) {
+            return handleRecurringIncident(existingOpt.get(), log, isAnomaly);
+        }
+
         Optional<AiExplainResponse> aiOpt = mlClientService.explainError(
                 serviceName,
                 log.getLogLevel(),
                 log.getMessage(),
-                log.getResponseTimeMs()
+                log.getResponseTimeMs(),
+                1
         );
 
         String severity = resolveSeverity(
@@ -65,13 +80,12 @@ public class IncidentService {
                 aiOpt.orElse(null)
         );
 
-        String rawTitle = "[" + severity + "] " + serviceName + ": " + log.getMessage();
-        String title = rawTitle.length() > 200 ? rawTitle.substring(0, 197) + "..." : rawTitle;
-
         Incident incident = new Incident();
         incident.setService(log.getService());
         incident.setLog(log);
-        incident.setTitle(title);
+        incident.setFingerprint(fingerprint);
+        incident.setOccurrenceCount(1);
+        incident.setTitle(buildTitle(severity, serviceName, log.getMessage()));
         incident.setDescription(log.getMessage());
         incident.setSeverity(severity);
         incident.setStatus("OPEN");
@@ -87,25 +101,97 @@ public class IncidentService {
                 : "Auto-created from " + log.getLogLevel() + " log");
         historyRepository.save(history);
 
-        if (aiOpt.isPresent()) {
-            AiExplainResponse ai = aiOpt.get();
-            String source = ai.getAnalysisSource() != null ? ai.getAnalysisSource() : "FALLBACK";
-            String model = ai.getModelUsed() != null ? ai.getModelUsed() : "unknown";
-            String modelLabel = source + " | " + model;
-            if (modelLabel.length() > 100) {
-                modelLabel = modelLabel.substring(0, 100);
-            }
+        saveOrUpdateAiAnalysis(savedIncident, aiOpt.orElse(null), log);
+        return savedIncident;
+    }
 
-            AiAnalysis analysis = new AiAnalysis();
-            analysis.setIncident(savedIncident);
-            analysis.setErrorExplanation(ai.getErrorExplanation());
-            analysis.setSummary(ai.getSummary());
-            analysis.setSuggestedSteps(ai.getSuggestedSteps());
-            analysis.setModelUsed(modelLabel);
-            aiAnalysisRepository.save(analysis);
+    private Incident handleRecurringIncident(Incident existing, ApplicationLog log, boolean isAnomaly) {
+        int newCount = (existing.getOccurrenceCount() != null ? existing.getOccurrenceCount() : 1) + 1;
+        existing.setOccurrenceCount(newCount);
+        existing.setLog(log);
+
+        if (newCount == 3 || newCount == 5 || newCount % 10 == 0) {
+            Optional<AiExplainResponse> aiOpt = mlClientService.explainError(
+                    log.getService().getServiceName(),
+                    log.getLogLevel(),
+                    log.getMessage(),
+                    log.getResponseTimeMs(),
+                    newCount
+            );
+            String newSeverity = resolveSeverity(
+                    log.getLogLevel(),
+                    log.getMessage(),
+                    isAnomaly,
+                    aiOpt.orElse(null)
+            );
+            if (!newSeverity.equals(existing.getSeverity())) {
+                existing.setSeverity(newSeverity);
+                existing.setTitle(buildTitle(
+                        newSeverity, log.getService().getServiceName(), log.getMessage()));
+            }
+            if (aiOpt.isPresent()) {
+                saveOrUpdateAiAnalysis(existing, aiOpt.get(), log);
+            }
         }
 
-        return savedIncident;
+        Incident updated = incidentRepository.save(existing);
+
+        IncidentHistory history = new IncidentHistory();
+        history.setIncident(updated);
+        history.setOldStatus(updated.getStatus());
+        history.setNewStatus(updated.getStatus());
+        history.setRemarks("Recurring occurrence #" + newCount + " detected from " + log.getLogLevel() + " log");
+        historyRepository.save(history);
+
+        return updated;
+    }
+
+    private void saveOrUpdateAiAnalysis(Incident incident, AiExplainResponse ai, ApplicationLog log) {
+        AiAnalysis analysis = aiAnalysisRepository.findByIncidentId(incident.getId())
+                .orElseGet(AiAnalysis::new);
+        analysis.setIncident(incident);
+
+        if (ai != null) {
+            String source = ai.getAnalysisSource() != null ? ai.getAnalysisSource() : "FALLBACK";
+            String model = ai.getModelUsed() != null ? ai.getModelUsed() : "unknown";
+            String modelLabel = truncate(source + " | " + model, 80);
+
+            analysis.setErrorExplanation(nonBlank(ai.getErrorExplanation(), "Analysis unavailable."));
+            analysis.setSummary(nonBlank(ai.getSummary(), "Incident logged for " + log.getService().getServiceName()));
+            analysis.setSuggestedSteps(nonBlank(ai.getSuggestedSteps(), "1. Inspect service logs."));
+            analysis.setErrorCategory(truncate(ai.getErrorCategory(), 60));
+            analysis.setConfidenceLevel(truncate(ai.getConfidenceLevel(), 20));
+            analysis.setSeverityJustification(truncate(ai.getSeverityJustification(), 255));
+            analysis.setModelUsed(modelLabel);
+        } else {
+            analysis.setErrorExplanation(
+                    "Python AI service was unreachable during ingestion. Logged message: " + log.getMessage());
+            analysis.setSummary("Local fallback recorded for " + log.getService().getServiceName());
+            analysis.setSuggestedSteps(
+                    "1. Verify Python AI service is running on port 8000. 2. Inspect "
+                            + log.getService().getServiceName() + " logs around " + log.getLoggedAt() + ".");
+            analysis.setErrorCategory("UNCLASSIFIED_LOCAL_FALLBACK");
+            analysis.setConfidenceLevel("LOW");
+            analysis.setSeverityJustification("Python AI service unavailable; Java local fallback applied.");
+            analysis.setModelUsed("FALLBACK | java-local-fallback");
+        }
+        aiAnalysisRepository.save(analysis);
+    }
+
+    private String buildTitle(String severity, String serviceName, String message) {
+        String rawTitle = "[" + severity + "] " + serviceName + ": " + message;
+        return rawTitle.length() > 200 ? rawTitle.substring(0, 197) + "..." : rawTitle;
+    }
+
+    private String truncate(String value, int maxLen) {
+        if (value == null) {
+            return null;
+        }
+        return value.length() > maxLen ? value.substring(0, maxLen) : value;
+    }
+
+    private String nonBlank(String value, String fallback) {
+        return (value != null && !value.isBlank()) ? value : fallback;
     }
 
     @Transactional(readOnly = true)
@@ -154,7 +240,7 @@ public class IncidentService {
             String normalized = request.getStatus().trim().toUpperCase();
             if (!VALID_STATUSES.contains(normalized)) {
                 throw new IllegalArgumentException(
-                        "Invalid status. Allowed: OPEN, IN_PROGRESS, RESOLVED, CLOSED");
+                        "Invalid status. Allowed: OPEN, ACKNOWLEDGED, IN_PROGRESS, RESOLVED, CLOSED");
             }
             newStatus = normalized;
             incident.setStatus(newStatus);

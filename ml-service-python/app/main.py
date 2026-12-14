@@ -7,11 +7,12 @@ from app.schemas.ai_schema import AiExplainRequest, AiExplainResponse
 from app.schemas.log_schema import LogAnalyzeRequest, LogAnalyzeResponse
 from app.services.ai_explainer import generate_ai_explanation
 from app.services.feature_extractor import extract_features
+from app.services.time_window_detector import window_tracker
 
 app = FastAPI(
     title="IntelliOps AI - ML & AI Microservice",
     description="Handles log anomaly detection and AI error explanations",
-    version="1.0.0",
+    version="1.1.0",
 )
 
 MODEL_PATH = Path(__file__).resolve().parent / "models" / "isolation_forest.joblib"
@@ -43,13 +44,27 @@ def analyze_log(request: LogAnalyzeRequest):
 
     score = float(ml_model.decision_function(X)[0])
     pred = int(ml_model.predict(X)[0])
-    is_anomaly = pred == 1
+    iforest_anomaly = pred == 1
 
-    reason = (
-        f"Isolation Forest flagged anomaly (score={score}, severity={level}, latency={request.response_time_ms}ms)"
-        if is_anomaly
-        else f"Normal log pattern (score={score})"
+    window_eval = window_tracker.evaluate_and_record(
+        service_name=request.service_name,
+        log_level=level,
+        response_time_ms=request.response_time_ms,
     )
+
+    signals = list(window_eval.signals)
+    if iforest_anomaly:
+        signals.insert(
+            0,
+            f"Isolation Forest flagged anomaly (score={round(score, 4)}, severity={level}, latency={request.response_time_ms}ms)",
+        )
+
+    is_anomaly = iforest_anomaly or window_eval.latency_spike or window_eval.error_rate_spike
+
+    if is_anomaly:
+        reason = " | ".join(signals)
+    else:
+        reason = f"Normal log pattern (score={round(score, 4)}, baseline={window_eval.baseline_status})"
 
     return LogAnalyzeResponse(
         service_name=request.service_name,
@@ -58,6 +73,10 @@ def analyze_log(request: LogAnalyzeRequest):
         anomaly_score=score,
         model_version=ml_model.model_version,
         reason=reason,
+        baseline_status=window_eval.baseline_status,
+        window_event_count=window_eval.window_event_count,
+        window_error_rate=window_eval.window_error_rate,
+        detection_signals=signals,
     )
 
 

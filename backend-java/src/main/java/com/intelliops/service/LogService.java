@@ -10,6 +10,7 @@ import com.intelliops.exception.ResourceNotFoundException;
 import com.intelliops.repository.AnomalyResultRepository;
 import com.intelliops.repository.ApplicationLogRepository;
 import com.intelliops.repository.MonitoredServiceRepository;
+import com.intelliops.util.LogSanitizer;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -47,19 +48,20 @@ public class LogService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Service not found: " + request.getServiceName()));
 
-        String resolvedLevel = resolveLogLevel(request.getLogLevel(), request.getMessage());
+        String enrichedMessage = buildEnrichedMessage(request);
+        String sanitizedMessage = LogSanitizer.redactSensitiveData(enrichedMessage);
+        String resolvedLevel = resolveLogLevel(request.getLogLevel(), sanitizedMessage);
 
         ApplicationLog log = new ApplicationLog();
         log.setService(service);
         log.setLogLevel(resolvedLevel);
-        log.setMessage(request.getMessage().trim());
+        log.setMessage(sanitizedMessage);
         log.setSourceIp(request.getSourceIp());
         log.setResponseTimeMs(request.getResponseTimeMs() != null ? request.getResponseTimeMs() : 0);
         log.setLoggedAt(request.getLoggedAt() != null ? request.getLoggedAt() : LocalDateTime.now());
 
         ApplicationLog savedLog = logRepository.save(log);
 
-        // Call Python ML microservice
         Optional<MlAnalyzeResponse> mlOpt = mlClientService.analyzeLog(
                 service.getServiceName(),
                 savedLog.getLogLevel(),
@@ -81,7 +83,6 @@ public class LogService {
             savedAnomaly = anomalyResultRepository.save(anomaly);
         }
 
-        // Auto-create Incident if anomaly or high severity error
         if (isAnomaly || "ERROR".equals(resolvedLevel) || "CRITICAL".equals(resolvedLevel)) {
             incidentService.createAutoIncident(savedLog, isAnomaly);
         }
@@ -119,6 +120,27 @@ public class LogService {
                 .orElseThrow(() -> new ResourceNotFoundException("Log not found with id: " + id));
         AnomalyResult anomaly = anomalyResultRepository.findByLogId(log.getId()).orElse(null);
         return LogResponse.fromEntity(log, anomaly);
+    }
+
+    private String buildEnrichedMessage(LogIngestRequest request) {
+        StringBuilder sb = new StringBuilder(request.getMessage().trim());
+        if (request.getExceptionName() != null && !request.getExceptionName().isBlank()) {
+            sb.append(" | Exception: ").append(request.getExceptionName().trim());
+        }
+        if (request.getHttpStatus() != null) {
+            sb.append(" | HTTP ").append(request.getHttpStatus());
+        }
+        if (request.getEndpoint() != null && !request.getEndpoint().isBlank()) {
+            sb.append(" | Endpoint: ").append(request.getEndpoint().trim());
+        }
+        if (request.getStackTrace() != null && !request.getStackTrace().isBlank()) {
+            String trace = request.getStackTrace().trim();
+            if (trace.length() > 600) {
+                trace = trace.substring(0, 600) + "...";
+            }
+            sb.append(" | Stack: ").append(trace);
+        }
+        return sb.toString();
     }
 
     private String resolveLogLevel(String providedLevel, String message) {

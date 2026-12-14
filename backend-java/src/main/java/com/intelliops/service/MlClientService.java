@@ -22,7 +22,7 @@ public class MlClientService {
     public MlClientService(@Value("${ml.service.url}") String mlServiceUrl) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(3000);
-        factory.setReadTimeout(8000);
+        factory.setReadTimeout(12000);
 
         this.restClient = RestClient.builder()
                 .baseUrl(mlServiceUrl)
@@ -62,12 +62,22 @@ public class MlClientService {
             String logLevel,
             String message,
             Integer responseTimeMs) {
+        return explainError(serviceName, logLevel, message, responseTimeMs, 1);
+    }
+
+    public Optional<AiExplainResponse> explainError(
+            String serviceName,
+            String logLevel,
+            String message,
+            Integer responseTimeMs,
+            Integer occurrenceCount) {
         try {
             MlAnalyzeRequest payload = new MlAnalyzeRequest(
                     serviceName,
                     logLevel,
                     message,
-                    responseTimeMs != null ? responseTimeMs : 0
+                    responseTimeMs != null ? responseTimeMs : 0,
+                    occurrenceCount
             );
 
             AiExplainResponse response = restClient.post()
@@ -79,7 +89,7 @@ public class MlClientService {
 
             return Optional.ofNullable(response);
         } catch (Exception ex) {
-            logger.warn("Python AI explain service unavailable or failed: {}", ex.getMessage());
+            logger.warn("Python AI explain service unavailable or failed: {}", ex.getMessage(), ex);
             return Optional.empty();
         }
     }

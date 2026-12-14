@@ -30,6 +30,15 @@ public class AiAnalysis {
     @Column(name = "summary", nullable = false, columnDefinition = "TEXT")
     private String summary;
 
+    @Column(name = "error_category", length = 60)
+    private String errorCategory;
+
+    @Column(name = "confidence_level", length = 20)
+    private String confidenceLevel;
+
+    @Column(name = "severity_justification", length = 255)
+    private String severityJustification;
+
     @Column(name = "suggested_steps", nullable = false, columnDefinition = "TEXT")
     private String suggestedSteps;
 
@@ -79,6 +88,30 @@ public class AiAnalysis {
 
     public void setSummary(String summary) {
         this.summary = summary;
+    }
+
+    public String getErrorCategory() {
+        return errorCategory;
+    }
+
+    public void setErrorCategory(String errorCategory) {
+        this.errorCategory = errorCategory;
+    }
+
+    public String getConfidenceLevel() {
+        return confidenceLevel;
+    }
+
+    public void setConfidenceLevel(String confidenceLevel) {
+        this.confidenceLevel = confidenceLevel;
+    }
+
+    public String getSeverityJustification() {
+        return severityJustification;
+    }
+
+    public void setSeverityJustification(String severityJustification) {
+        this.severityJustification = severityJustification;
     }
 
     public String getSuggestedSteps() {

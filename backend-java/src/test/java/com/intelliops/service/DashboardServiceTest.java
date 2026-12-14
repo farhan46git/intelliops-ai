@@ -1,8 +1,6 @@
 package com.intelliops.service;
 
 import com.intelliops.dto.DashboardStatsResponse;
-import com.intelliops.entity.ApplicationLog;
-import com.intelliops.entity.Incident;
 import com.intelliops.repository.ApplicationLogRepository;
 import com.intelliops.repository.IncidentRepository;
 import com.intelliops.repository.MonitoredServiceRepository;
@@ -11,8 +9,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.times;
@@ -36,24 +32,17 @@ class DashboardServiceTest {
 
     @Test
     void getStats_shouldAggregateLogLevelsAndIncidentStatuses() {
-        ApplicationLog infoLog = new ApplicationLog();
-        infoLog.setLogLevel("INFO");
-
-        ApplicationLog errorLog = new ApplicationLog();
-        errorLog.setLogLevel("ERROR");
-
-        ApplicationLog criticalLog = new ApplicationLog();
-        criticalLog.setLogLevel("CRITICAL");
-
-        Incident openIncident = new Incident();
-        openIncident.setStatus("OPEN");
-
-        Incident resolvedIncident = new Incident();
-        resolvedIncident.setStatus("RESOLVED");
-
         when(serviceRepository.count()).thenReturn(4L);
-        when(logRepository.findAll()).thenReturn(List.of(infoLog, errorLog, criticalLog));
-        when(incidentRepository.findAll()).thenReturn(List.of(openIncident, resolvedIncident));
+        when(logRepository.count()).thenReturn(3L);
+        when(logRepository.countByLogLevel("INFO")).thenReturn(1L);
+        when(logRepository.countByLogLevel("WARN")).thenReturn(0L);
+        when(logRepository.countByLogLevel("ERROR")).thenReturn(1L);
+        when(logRepository.countByLogLevel("CRITICAL")).thenReturn(1L);
+
+        when(incidentRepository.count()).thenReturn(2L);
+        when(incidentRepository.countByStatus("OPEN")).thenReturn(1L);
+        when(incidentRepository.countByStatus("IN_PROGRESS")).thenReturn(0L);
+        when(incidentRepository.countByStatus("RESOLVED")).thenReturn(1L);
 
         DashboardStatsResponse stats = dashboardService.getStats();
 
@@ -69,15 +58,15 @@ class DashboardServiceTest {
         assertEquals(1L, stats.getResolvedIncidents());
 
         verify(serviceRepository, times(1)).count();
-        verify(logRepository, times(1)).findAll();
-        verify(incidentRepository, times(1)).findAll();
+        verify(logRepository, times(1)).count();
+        verify(incidentRepository, times(1)).count();
     }
 
     @Test
     void getStats_whenEmpty_shouldReturnAllZeros() {
         when(serviceRepository.count()).thenReturn(0L);
-        when(logRepository.findAll()).thenReturn(List.of());
-        when(incidentRepository.findAll()).thenReturn(List.of());
+        when(logRepository.count()).thenReturn(0L);
+        when(incidentRepository.count()).thenReturn(0L);
 
         DashboardStatsResponse stats = dashboardService.getStats();
 

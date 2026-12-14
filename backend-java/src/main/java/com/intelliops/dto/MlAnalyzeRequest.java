@@ -15,14 +15,27 @@ public class MlAnalyzeRequest {
     @JsonProperty("response_time_ms")
     private Integer responseTimeMs;
 
+    @JsonProperty("occurrence_count")
+    private Integer occurrenceCount = 1;
+
     public MlAnalyzeRequest() {
     }
 
     public MlAnalyzeRequest(String serviceName, String logLevel, String message, Integer responseTimeMs) {
+        this(serviceName, logLevel, message, responseTimeMs, 1);
+    }
+
+    public MlAnalyzeRequest(
+            String serviceName,
+            String logLevel,
+            String message,
+            Integer responseTimeMs,
+            Integer occurrenceCount) {
         this.serviceName = serviceName;
         this.logLevel = logLevel;
         this.message = message;
         this.responseTimeMs = responseTimeMs;
+        this.occurrenceCount = occurrenceCount != null && occurrenceCount > 0 ? occurrenceCount : 1;
     }
 
     public String getServiceName() {
@@ -55,5 +68,13 @@ public class MlAnalyzeRequest {
 
     public void setResponseTimeMs(Integer responseTimeMs) {
         this.responseTimeMs = responseTimeMs;
+    }
+
+    public Integer getOccurrenceCount() {
+        return occurrenceCount;
+    }
+
+    public void setOccurrenceCount(Integer occurrenceCount) {
+        this.occurrenceCount = occurrenceCount;
     }
 }

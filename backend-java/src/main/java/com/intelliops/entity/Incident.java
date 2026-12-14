@@ -36,6 +36,9 @@ public class Incident {
     @Column(name = "title", nullable = false, length = 200)
     private String title;
 
+    @Column(name = "fingerprint", length = 64)
+    private String fingerprint;
+
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
@@ -44,6 +47,9 @@ public class Incident {
 
     @Column(name = "status", nullable = false, length = 30)
     private String status;
+
+    @Column(name = "occurrence_count", nullable = false)
+    private Integer occurrenceCount = 1;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -65,6 +71,9 @@ public class Incident {
         }
         if (this.status == null || this.status.isBlank()) {
             this.status = "OPEN";
+        }
+        if (this.occurrenceCount == null || this.occurrenceCount < 1) {
+            this.occurrenceCount = 1;
         }
     }
 
@@ -113,6 +122,14 @@ public class Incident {
         this.title = title;
     }
 
+    public String getFingerprint() {
+        return fingerprint;
+    }
+
+    public void setFingerprint(String fingerprint) {
+        this.fingerprint = fingerprint;
+    }
+
     public String getDescription() {
         return description;
     }
@@ -135,6 +152,14 @@ public class Incident {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Integer getOccurrenceCount() {
+        return occurrenceCount;
+    }
+
+    public void setOccurrenceCount(Integer occurrenceCount) {
+        this.occurrenceCount = occurrenceCount;
     }
 
     public LocalDateTime getCreatedAt() {

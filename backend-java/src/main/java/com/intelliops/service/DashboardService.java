@@ -1,14 +1,11 @@
 package com.intelliops.service;
 
 import com.intelliops.dto.DashboardStatsResponse;
-import com.intelliops.entity.ApplicationLog;
-import com.intelliops.entity.Incident;
 import com.intelliops.repository.ApplicationLogRepository;
 import com.intelliops.repository.IncidentRepository;
 import com.intelliops.repository.MonitoredServiceRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class DashboardService {
@@ -26,58 +23,21 @@ public class DashboardService {
         this.incidentRepository = incidentRepository;
     }
 
+    @Transactional(readOnly = true)
     public DashboardStatsResponse getStats() {
         DashboardStatsResponse stats = new DashboardStatsResponse();
 
         stats.setTotalServices(serviceRepository.count());
+        stats.setTotalLogs(logRepository.count());
+        stats.setInfoLogs(logRepository.countByLogLevel("INFO"));
+        stats.setWarnLogs(logRepository.countByLogLevel("WARN"));
+        stats.setErrorLogs(logRepository.countByLogLevel("ERROR"));
+        stats.setCriticalLogs(logRepository.countByLogLevel("CRITICAL"));
 
-        List<ApplicationLog> logs = logRepository.findAll();
-        stats.setTotalLogs(logs.size());
-
-        long infoCount = 0;
-        long warnCount = 0;
-        long errorCount = 0;
-        long criticalCount = 0;
-
-        for (ApplicationLog log : logs) {
-            String level = log.getLogLevel();
-            if ("INFO".equalsIgnoreCase(level)) {
-                infoCount++;
-            } else if ("WARN".equalsIgnoreCase(level)) {
-                warnCount++;
-            } else if ("ERROR".equalsIgnoreCase(level)) {
-                errorCount++;
-            } else if ("CRITICAL".equalsIgnoreCase(level)) {
-                criticalCount++;
-            }
-        }
-
-        stats.setInfoLogs(infoCount);
-        stats.setWarnLogs(warnCount);
-        stats.setErrorLogs(errorCount);
-        stats.setCriticalLogs(criticalCount);
-
-        List<Incident> incidents = incidentRepository.findAll();
-        stats.setTotalIncidents(incidents.size());
-
-        long openCount = 0;
-        long inProgressCount = 0;
-        long resolvedCount = 0;
-
-        for (Incident incident : incidents) {
-            String status = incident.getStatus();
-            if ("OPEN".equalsIgnoreCase(status)) {
-                openCount++;
-            } else if ("IN_PROGRESS".equalsIgnoreCase(status)) {
-                inProgressCount++;
-            } else if ("RESOLVED".equalsIgnoreCase(status)) {
-                resolvedCount++;
-            }
-        }
-
-        stats.setOpenIncidents(openCount);
-        stats.setInProgressIncidents(inProgressCount);
-        stats.setResolvedIncidents(resolvedCount);
+        stats.setTotalIncidents(incidentRepository.count());
+        stats.setOpenIncidents(incidentRepository.countByStatus("OPEN"));
+        stats.setInProgressIncidents(incidentRepository.countByStatus("IN_PROGRESS"));
+        stats.setResolvedIncidents(incidentRepository.countByStatus("RESOLVED"));
 
         return stats;
     }

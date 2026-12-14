@@ -16,10 +16,14 @@ public class IncidentResponse {
     private String description;
     private String severity;
     private String status;
+    private Integer occurrenceCount;
     private String aiSummary;
     private String aiExplanation;
     private String aiSuggestedSteps;
     private String aiModelUsed;
+    private String aiErrorCategory;
+    private String aiConfidenceLevel;
+    private String aiSeverityJustification;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -42,6 +46,7 @@ public class IncidentResponse {
         dto.setDescription(incident.getDescription());
         dto.setSeverity(incident.getSeverity());
         dto.setStatus(incident.getStatus());
+        dto.setOccurrenceCount(incident.getOccurrenceCount() != null ? incident.getOccurrenceCount() : 1);
         dto.setCreatedAt(incident.getCreatedAt());
         dto.setUpdatedAt(incident.getUpdatedAt());
 
@@ -50,6 +55,9 @@ public class IncidentResponse {
             dto.setAiExplanation(ai.getErrorExplanation());
             dto.setAiSuggestedSteps(ai.getSuggestedSteps());
             dto.setAiModelUsed(ai.getModelUsed());
+            dto.setAiErrorCategory(ai.getErrorCategory());
+            dto.setAiConfidenceLevel(ai.getConfidenceLevel());
+            dto.setAiSeverityJustification(ai.getSeverityJustification());
         }
         return dto;
     }
@@ -134,6 +142,14 @@ public class IncidentResponse {
         this.status = status;
     }
 
+    public Integer getOccurrenceCount() {
+        return occurrenceCount;
+    }
+
+    public void setOccurrenceCount(Integer occurrenceCount) {
+        this.occurrenceCount = occurrenceCount;
+    }
+
     public String getAiSummary() {
         return aiSummary;
     }
@@ -164,6 +180,30 @@ public class IncidentResponse {
 
     public void setAiModelUsed(String aiModelUsed) {
         this.aiModelUsed = aiModelUsed;
+    }
+
+    public String getAiErrorCategory() {
+        return aiErrorCategory;
+    }
+
+    public void setAiErrorCategory(String aiErrorCategory) {
+        this.aiErrorCategory = aiErrorCategory;
+    }
+
+    public String getAiConfidenceLevel() {
+        return aiConfidenceLevel;
+    }
+
+    public void setAiConfidenceLevel(String aiConfidenceLevel) {
+        this.aiConfidenceLevel = aiConfidenceLevel;
+    }
+
+    public String getAiSeverityJustification() {
+        return aiSeverityJustification;
+    }
+
+    public void setAiSeverityJustification(String aiSeverityJustification) {
+        this.aiSeverityJustification = aiSeverityJustification;
     }
 
     public LocalDateTime getCreatedAt() {

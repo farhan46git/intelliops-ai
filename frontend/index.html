@@ -47,6 +47,8 @@
         </header>
 
         <main class="container">
+            <p id="dashboardError" class="error-text hidden"></p>
+
             <!-- KPI Cards -->
             <section class="kpi-grid">
                 <div class="kpi-card">
@@ -96,7 +98,7 @@
                     <input type="text" id="logMessage" placeholder="Log message..." required>
                     <input type="text" id="logIp" placeholder="Source IP" value="10.0.2.88" required>
                     <input type="number" id="logLatency" placeholder="Response ms" value="120" min="0" required>
-                    <button type="submit" class="btn btn-primary">Send Log</button>
+                    <button type="submit" id="sendLogBtn" class="btn btn-primary">Send Log</button>
                 </form>
                 <p id="ingestStatus" class="status-text hidden"></p>
             </section>
@@ -176,8 +178,10 @@
             </div>
             <div class="modal-body">
                 <div class="ai-box">
+                    <p id="modalAiMeta" class="muted"></p>
                     <h3>AI Root-Cause Analysis</h3>
                     <p id="modalAiExplanation"></p>
+                    <p id="modalSeverityReason" class="muted"></p>
                     <h4>Suggested Resolution Steps</h4>
                     <p id="modalAiSteps"></p>
                     <small id="modalAiModel" class="muted"></small>
