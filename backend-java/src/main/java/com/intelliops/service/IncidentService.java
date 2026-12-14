@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,6 +39,7 @@ public class IncidentService {
     private final IncidentHistoryRepository historyRepository;
     private final UserRepository userRepository;
     private final MlClientService mlClientService;
+    private final AlertingService alertingService;
 
     public IncidentService(
             IncidentRepository incidentRepository,
@@ -45,11 +47,23 @@ public class IncidentService {
             IncidentHistoryRepository historyRepository,
             UserRepository userRepository,
             MlClientService mlClientService) {
+        this(incidentRepository, aiAnalysisRepository, historyRepository, userRepository, mlClientService, null);
+    }
+
+    @Autowired
+    public IncidentService(
+            IncidentRepository incidentRepository,
+            AiAnalysisRepository aiAnalysisRepository,
+            IncidentHistoryRepository historyRepository,
+            UserRepository userRepository,
+            MlClientService mlClientService,
+            AlertingService alertingService) {
         this.incidentRepository = incidentRepository;
         this.aiAnalysisRepository = aiAnalysisRepository;
         this.historyRepository = historyRepository;
         this.userRepository = userRepository;
         this.mlClientService = mlClientService;
+        this.alertingService = alertingService;
     }
 
     @Transactional
@@ -102,6 +116,12 @@ public class IncidentService {
         historyRepository.save(history);
 
         saveOrUpdateAiAnalysis(savedIncident, aiOpt.orElse(null), log);
+
+        if (alertingService != null) {
+            String rootCause = aiOpt.map(AiExplainResponse::getSummary).orElse(savedIncident.getTitle());
+            alertingService.notifyIfCriticalOrHigh(savedIncident, true, rootCause);
+        }
+
         return savedIncident;
     }
 
@@ -110,6 +130,7 @@ public class IncidentService {
         existing.setOccurrenceCount(newCount);
         existing.setLog(log);
 
+        boolean escalated = false;
         if (newCount == 3 || newCount == 5 || newCount % 10 == 0) {
             Optional<AiExplainResponse> aiOpt = mlClientService.explainError(
                     log.getService().getServiceName(),
@@ -128,6 +149,7 @@ public class IncidentService {
                 existing.setSeverity(newSeverity);
                 existing.setTitle(buildTitle(
                         newSeverity, log.getService().getServiceName(), log.getMessage()));
+                escalated = true;
             }
             if (aiOpt.isPresent()) {
                 saveOrUpdateAiAnalysis(existing, aiOpt.get(), log);
@@ -142,6 +164,13 @@ public class IncidentService {
         history.setNewStatus(updated.getStatus());
         history.setRemarks("Recurring occurrence #" + newCount + " detected from " + log.getLogLevel() + " log");
         historyRepository.save(history);
+
+        if (alertingService != null && (escalated || newCount == 3 || newCount == 5 || newCount % 10 == 0)) {
+            String rootCause = aiAnalysisRepository.findByIncidentId(updated.getId())
+                    .map(AiAnalysis::getSummary)
+                    .orElse(updated.getTitle());
+            alertingService.notifyIfCriticalOrHigh(updated, false, rootCause);
+        }
 
         return updated;
     }
@@ -195,7 +224,7 @@ public class IncidentService {
     }
 
     @Transactional(readOnly = true)
-    public List<IncidentResponse> getIncidents(String status, String severity) {
+    public List<IncidentResponse> getIncidents(String status, String severity, int page, int size) {
         List<Incident> incidents;
         if (status != null && !status.isBlank()) {
             incidents = incidentRepository.findByStatusOrderByCreatedAtDesc(status.trim().toUpperCase());
@@ -205,10 +234,26 @@ public class IncidentService {
             incidents = incidentRepository.findAllByOrderByCreatedAtDesc();
         }
 
-        return incidents.stream()
-                .map(inc -> IncidentResponse.fromEntity(
-                        inc,
-                        aiAnalysisRepository.findByIncidentId(inc.getId()).orElse(null)))
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.min(Math.max(size, 1), 200);
+        int fromIndex = Math.min(safePage * safeSize, incidents.size());
+        int toIndex = Math.min(fromIndex + safeSize, incidents.size());
+        List<Incident> pagedIncidents = incidents.subList(fromIndex, toIndex);
+
+        if (pagedIncidents.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> incidentIds = pagedIncidents.stream().map(Incident::getId).toList();
+        Map<Long, AiAnalysis> aiMap = new HashMap<>();
+        for (AiAnalysis ai : aiAnalysisRepository.findByIncidentIdIn(incidentIds)) {
+            if (ai.getIncident() != null) {
+                aiMap.put(ai.getIncident().getId(), ai);
+            }
+        }
+
+        return pagedIncidents.stream()
+                .map(inc -> IncidentResponse.fromEntity(inc, aiMap.get(inc.getId())))
                 .toList();
     }
 
@@ -248,6 +293,11 @@ public class IncidentService {
 
         Incident updated = incidentRepository.save(incident);
 
+        String defaultRemark = ("RESOLVED".equals(oldStatus) || "CLOSED".equals(oldStatus))
+                && ("OPEN".equals(newStatus) || "IN_PROGRESS".equals(newStatus))
+                ? "Incident reopened"
+                : "Incident updated";
+
         IncidentHistory history = new IncidentHistory();
         history.setIncident(updated);
         history.setChangedBy(actor);
@@ -255,7 +305,7 @@ public class IncidentService {
         history.setNewStatus(newStatus);
         history.setRemarks(request.getRemarks() != null && !request.getRemarks().isBlank()
                 ? request.getRemarks().trim()
-                : "Incident updated");
+                : defaultRemark);
         historyRepository.save(history);
 
         AiAnalysis ai = aiAnalysisRepository.findByIncidentId(updated.getId()).orElse(null);
@@ -295,7 +345,7 @@ public class IncidentService {
                 || msgLower.contains("unauthorized") || msgLower.contains("404")) {
             return "LOW";
         }
-        if ("CRITICAL".equalsIgnoreCase(logLevel)) {
+        if ("CRITICAL".equalsIgnoreCase(logLevel) || "FATAL".equalsIgnoreCase(logLevel)) {
             return "CRITICAL";
         }
         if ("ERROR".equalsIgnoreCase(logLevel)) {

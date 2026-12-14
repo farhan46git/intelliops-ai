@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS services (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 3. Application Logs Table (Raw logs storage)
+-- 3. Application Logs Table (Raw + Structured logs storage)
 CREATE TABLE IF NOT EXISTS application_logs (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     service_id BIGINT NOT NULL,
@@ -28,11 +28,18 @@ CREATE TABLE IF NOT EXISTS application_logs (
     message TEXT NOT NULL,
     source_ip VARCHAR(45),
     response_time_ms INT DEFAULT 0,
+    request_id VARCHAR(80),
+    trace_id VARCHAR(80),
+    http_status INT,
+    endpoint VARCHAR(255),
+    exception_name VARCHAR(150),
     logged_at TIMESTAMP NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_logs_service FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE,
     INDEX idx_logs_service_level (service_id, log_level),
-    INDEX idx_logs_logged_at (logged_at)
+    INDEX idx_logs_logged_at (logged_at),
+    INDEX idx_logs_request_id (request_id),
+    INDEX idx_logs_http_status (http_status)
 );
 
 -- 4. Anomaly Results Table (Python Isolation Forest ML output)

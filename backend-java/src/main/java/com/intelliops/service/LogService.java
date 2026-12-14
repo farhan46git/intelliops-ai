@@ -10,18 +10,18 @@ import com.intelliops.exception.ResourceNotFoundException;
 import com.intelliops.repository.AnomalyResultRepository;
 import com.intelliops.repository.ApplicationLogRepository;
 import com.intelliops.repository.MonitoredServiceRepository;
+import com.intelliops.util.LogParser;
 import com.intelliops.util.LogSanitizer;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class LogService {
-
-    private static final Set<String> VALID_LEVELS = Set.of("INFO", "WARN", "ERROR", "CRITICAL");
 
     private final ApplicationLogRepository logRepository;
     private final MonitoredServiceRepository serviceRepository;
@@ -50,7 +50,7 @@ public class LogService {
 
         String enrichedMessage = buildEnrichedMessage(request);
         String sanitizedMessage = LogSanitizer.redactSensitiveData(enrichedMessage);
-        String resolvedLevel = resolveLogLevel(request.getLogLevel(), sanitizedMessage);
+        String resolvedLevel = LogParser.resolveLogLevel(request.getLogLevel(), sanitizedMessage);
 
         ApplicationLog log = new ApplicationLog();
         log.setService(service);
@@ -58,6 +58,11 @@ public class LogService {
         log.setMessage(sanitizedMessage);
         log.setSourceIp(request.getSourceIp());
         log.setResponseTimeMs(request.getResponseTimeMs() != null ? request.getResponseTimeMs() : 0);
+        log.setRequestId(LogParser.extractRequestId(request.getRequestId(), sanitizedMessage));
+        log.setTraceId(LogParser.extractTraceId(request.getTraceId(), sanitizedMessage));
+        log.setHttpStatus(LogParser.extractHttpStatus(request.getHttpStatus(), sanitizedMessage));
+        log.setEndpoint(LogParser.extractEndpoint(request.getEndpoint(), sanitizedMessage));
+        log.setExceptionName(LogParser.extractExceptionName(request.getExceptionName(), sanitizedMessage));
         log.setLoggedAt(request.getLoggedAt() != null ? request.getLoggedAt() : LocalDateTime.now());
 
         ApplicationLog savedLog = logRepository.save(log);
@@ -83,7 +88,8 @@ public class LogService {
             savedAnomaly = anomalyResultRepository.save(anomaly);
         }
 
-        if (isAnomaly || "ERROR".equals(resolvedLevel) || "CRITICAL".equals(resolvedLevel)) {
+        if (isAnomaly || "ERROR".equals(resolvedLevel)
+                || "FATAL".equals(resolvedLevel) || "CRITICAL".equals(resolvedLevel)) {
             incidentService.createAutoIncident(savedLog, isAnomaly);
         }
 
@@ -91,7 +97,7 @@ public class LogService {
     }
 
     @Transactional(readOnly = true)
-    public List<LogResponse> getLogs(Long serviceId, String logLevel, String keyword) {
+    public List<LogResponse> getLogs(Long serviceId, String logLevel, String keyword, int page, int size) {
         List<ApplicationLog> logs;
 
         if (keyword != null && !keyword.isBlank()) {
@@ -107,10 +113,26 @@ public class LogService {
             logs = logRepository.findAllByOrderByLoggedAtDesc();
         }
 
-        return logs.stream()
-                .map(log -> LogResponse.fromEntity(
-                        log,
-                        anomalyResultRepository.findByLogId(log.getId()).orElse(null)))
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.min(Math.max(size, 1), 200);
+        int fromIndex = Math.min(safePage * safeSize, logs.size());
+        int toIndex = Math.min(fromIndex + safeSize, logs.size());
+        List<ApplicationLog> pagedLogs = logs.subList(fromIndex, toIndex);
+
+        if (pagedLogs.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> logIds = pagedLogs.stream().map(ApplicationLog::getId).toList();
+        Map<Long, AnomalyResult> anomalyMap = new HashMap<>();
+        for (AnomalyResult ar : anomalyResultRepository.findByLogIdIn(logIds)) {
+            if (ar.getLog() != null) {
+                anomalyMap.put(ar.getLog().getId(), ar);
+            }
+        }
+
+        return pagedLogs.stream()
+                .map(log -> LogResponse.fromEntity(log, anomalyMap.get(log.getId())))
                 .toList();
     }
 
@@ -133,6 +155,9 @@ public class LogService {
         if (request.getEndpoint() != null && !request.getEndpoint().isBlank()) {
             sb.append(" | Endpoint: ").append(request.getEndpoint().trim());
         }
+        if (request.getRequestId() != null && !request.getRequestId().isBlank()) {
+            sb.append(" | Request ID: ").append(request.getRequestId().trim());
+        }
         if (request.getStackTrace() != null && !request.getStackTrace().isBlank()) {
             String trace = request.getStackTrace().trim();
             if (trace.length() > 600) {
@@ -141,31 +166,5 @@ public class LogService {
             sb.append(" | Stack: ").append(trace);
         }
         return sb.toString();
-    }
-
-    private String resolveLogLevel(String providedLevel, String message) {
-        if (providedLevel != null && !providedLevel.isBlank()) {
-            String normalized = providedLevel.trim().toUpperCase();
-            if (!VALID_LEVELS.contains(normalized)) {
-                throw new IllegalArgumentException(
-                        "Invalid log level. Allowed: INFO, WARN, ERROR, CRITICAL");
-            }
-            return normalized;
-        }
-
-        String lowerMsg = message.toLowerCase();
-        if (lowerMsg.contains("critical") || lowerMsg.contains("fatal")
-                || lowerMsg.contains("outofmemory") || lowerMsg.contains("exhausted")) {
-            return "CRITICAL";
-        }
-        if (lowerMsg.contains("error") || lowerMsg.contains("exception")
-                || lowerMsg.contains("failed") || lowerMsg.contains("timeout")) {
-            return "ERROR";
-        }
-        if (lowerMsg.contains("warn") || lowerMsg.contains("slow")
-                || lowerMsg.contains("delayed") || lowerMsg.contains("retry")) {
-            return "WARN";
-        }
-        return "INFO";
     }
 }

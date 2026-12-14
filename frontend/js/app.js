@@ -4,6 +4,7 @@ const USER_KEY = "intelliops_user";
 
 let allIncidents = [];
 let allLogs = [];
+let allServices = [];
 let selectedIncidentId = null;
 
 const loginView = document.getElementById("loginView");
@@ -12,6 +13,7 @@ const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
 const dashboardError = document.getElementById("dashboardError");
 const userDisplay = document.getElementById("userDisplay");
+const platformHealthPill = document.getElementById("platformHealthPill");
 
 const incidentModal = document.getElementById("incidentModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
@@ -120,20 +122,31 @@ document.getElementById("refreshBtn").addEventListener("click", loadAllData);
 async function loadAllData() {
     dashboardError.classList.add("hidden");
     try {
-        const [stats, incidents, logs] = await Promise.all([
+        const [stats, incidents, logs, services, health] = await Promise.all([
             apiFetch("/api/dashboard/stats"),
-            apiFetch("/api/incidents"),
-            apiFetch("/api/logs")
+            apiFetch("/api/incidents?page=0&size=100"),
+            apiFetch("/api/logs?page=0&size=100"),
+            apiFetch("/api/services"),
+            apiFetch("/api/platform/health").catch(() => ({ mlService: "DOWN" }))
         ]);
         renderStats(stats);
+        renderPlatformHealth(health);
         allIncidents = Array.isArray(incidents) ? incidents : [];
         allLogs = Array.isArray(logs) ? logs : [];
+        allServices = Array.isArray(services) ? services : [];
+        renderServices();
         renderIncidents();
         renderLogs();
     } catch (err) {
         dashboardError.textContent = `Could not refresh dashboard: ${err.message}`;
         dashboardError.classList.remove("hidden");
     }
+}
+
+function renderPlatformHealth(health) {
+    if (!platformHealthPill) return;
+    const mlStatus = health && health.mlService === "UP" ? "UP" : "DOWN";
+    platformHealthPill.textContent = `ML/AI: ${mlStatus}`;
 }
 
 function renderStats(stats) {
@@ -177,6 +190,24 @@ function renderBarChart(containerId, items, total) {
     }).join("");
 }
 
+function renderServices() {
+    const tbody = document.getElementById("servicesTableBody");
+    if (!tbody) return;
+    if (allServices.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted">No services registered.</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = allServices.map((svc) => `
+        <tr>
+            <td>#${svc.id}</td>
+            <td><strong>${escapeHtml(svc.serviceName)}</strong></td>
+            <td>${escapeHtml(svc.description || "-")}</td>
+            <td>${escapeHtml(svc.ownerEmail || "-")}</td>
+            <td><span class="badge badge-INFO">${escapeHtml(svc.status || "ACTIVE")}</span></td>
+        </tr>
+    `).join("");
+}
+
 function renderIncidents() {
     const filter = document.getElementById("incidentStatusFilter").value;
     const filtered = filter === "ALL"
@@ -217,7 +248,8 @@ function renderLogs() {
         const matchLevel = level === "ALL" || log.logLevel === level;
         const matchText = !keyword
             || (log.message || "").toLowerCase().includes(keyword)
-            || (log.serviceName || "").toLowerCase().includes(keyword);
+            || (log.serviceName || "").toLowerCase().includes(keyword)
+            || (log.requestId || "").toLowerCase().includes(keyword);
         return matchLevel && matchText;
     });
 
@@ -232,12 +264,19 @@ function renderLogs() {
         const anomalyBadge = isAnomaly
             ? `<span class="badge badge-CRITICAL">ANOMALY</span>`
             : `<span class="badge badge-INFO">NORMAL</span>`;
+        const metaParts = [];
+        if (log.httpStatus) metaParts.push(`HTTP ${log.httpStatus}`);
+        if (log.endpoint) metaParts.push(log.endpoint);
+        if (log.requestId) metaParts.push(log.requestId);
+        const metaLine = metaParts.length > 0
+            ? `<br><small class="muted">${escapeHtml(metaParts.join(" | "))}</small>`
+            : "";
         return `
             <tr>
                 <td>#${log.id}</td>
                 <td>${escapeHtml(log.serviceName || "-")}</td>
                 <td><span class="badge badge-${escapeHtml(log.logLevel)}">${escapeHtml(log.logLevel)}</span></td>
-                <td>${escapeHtml(log.message)}</td>
+                <td>${escapeHtml(log.message)}${metaLine}</td>
                 <td>${log.responseTimeMs ?? 0} ms</td>
                 <td>${anomalyBadge}</td>
                 <td>${formatDate(log.loggedAt)}</td>
@@ -249,6 +288,42 @@ function renderLogs() {
 document.getElementById("incidentStatusFilter").addEventListener("change", renderIncidents);
 document.getElementById("logLevelFilter").addEventListener("change", renderLogs);
 document.getElementById("logSearchInput").addEventListener("input", renderLogs);
+
+document.getElementById("registerServiceForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msgEl = document.getElementById("serviceStatusMsg");
+    const btn = document.getElementById("registerServiceBtn");
+    msgEl.classList.add("hidden");
+    msgEl.classList.remove("error-text");
+
+    const payload = {
+        serviceName: document.getElementById("newServiceName").value.trim(),
+        description: document.getElementById("newServiceDesc").value.trim(),
+        ownerEmail: document.getElementById("newServiceOwner").value.trim()
+    };
+
+    btn.disabled = true;
+    btn.textContent = "Registering...";
+
+    try {
+        const created = await apiFetch("/api/services", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+        msgEl.textContent = `Service '${created.serviceName}' registered!`;
+        msgEl.classList.remove("hidden");
+        document.getElementById("newServiceName").value = "";
+        document.getElementById("newServiceDesc").value = "";
+        await loadAllData();
+    } catch (err) {
+        msgEl.textContent = `Failed to register service: ${err.message}`;
+        msgEl.classList.add("error-text");
+        msgEl.classList.remove("hidden");
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Register Service";
+    }
+});
 
 document.getElementById("ingestLogForm").addEventListener("submit", async (e) => {
     e.preventDefault();

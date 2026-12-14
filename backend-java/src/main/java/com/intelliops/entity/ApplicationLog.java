@@ -36,6 +36,21 @@ public class ApplicationLog {
     @Column(name = "response_time_ms")
     private Integer responseTimeMs;
 
+    @Column(name = "request_id", length = 80)
+    private String requestId;
+
+    @Column(name = "trace_id", length = 80)
+    private String traceId;
+
+    @Column(name = "http_status")
+    private Integer httpStatus;
+
+    @Column(name = "endpoint", length = 255)
+    private String endpoint;
+
+    @Column(name = "exception_name", length = 150)
+    private String exceptionName;
+
     @Column(name = "logged_at", nullable = false)
     private LocalDateTime loggedAt;
 
@@ -104,6 +119,46 @@ public class ApplicationLog {
 
     public void setResponseTimeMs(Integer responseTimeMs) {
         this.responseTimeMs = responseTimeMs;
+    }
+
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public void setRequestId(String requestId) {
+        this.requestId = requestId;
+    }
+
+    public String getTraceId() {
+        return traceId;
+    }
+
+    public void setTraceId(String traceId) {
+        this.traceId = traceId;
+    }
+
+    public Integer getHttpStatus() {
+        return httpStatus;
+    }
+
+    public void setHttpStatus(Integer httpStatus) {
+        this.httpStatus = httpStatus;
+    }
+
+    public String getEndpoint() {
+        return endpoint;
+    }
+
+    public void setEndpoint(String endpoint) {
+        this.endpoint = endpoint;
+    }
+
+    public String getExceptionName() {
+        return exceptionName;
+    }
+
+    public void setExceptionName(String exceptionName) {
+        this.exceptionName = exceptionName;
     }
 
     public LocalDateTime getLoggedAt() {

@@ -13,6 +13,11 @@ public class LogResponse {
     private String message;
     private String sourceIp;
     private Integer responseTimeMs;
+    private String requestId;
+    private String traceId;
+    private Integer httpStatus;
+    private String endpoint;
+    private String exceptionName;
     private LocalDateTime loggedAt;
     private LocalDateTime createdAt;
     private Boolean anomalyDetected;
@@ -35,6 +40,11 @@ public class LogResponse {
         dto.setMessage(log.getMessage());
         dto.setSourceIp(log.getSourceIp());
         dto.setResponseTimeMs(log.getResponseTimeMs());
+        dto.setRequestId(log.getRequestId());
+        dto.setTraceId(log.getTraceId());
+        dto.setHttpStatus(log.getHttpStatus());
+        dto.setEndpoint(log.getEndpoint());
+        dto.setExceptionName(log.getExceptionName());
         dto.setLoggedAt(log.getLoggedAt());
         dto.setCreatedAt(log.getCreatedAt());
         if (anomaly != null) {
@@ -99,6 +109,46 @@ public class LogResponse {
 
     public void setResponseTimeMs(Integer responseTimeMs) {
         this.responseTimeMs = responseTimeMs;
+    }
+
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public void setRequestId(String requestId) {
+        this.requestId = requestId;
+    }
+
+    public String getTraceId() {
+        return traceId;
+    }
+
+    public void setTraceId(String traceId) {
+        this.traceId = traceId;
+    }
+
+    public Integer getHttpStatus() {
+        return httpStatus;
+    }
+
+    public void setHttpStatus(Integer httpStatus) {
+        this.httpStatus = httpStatus;
+    }
+
+    public String getEndpoint() {
+        return endpoint;
+    }
+
+    public void setEndpoint(String endpoint) {
+        this.endpoint = endpoint;
+    }
+
+    public String getExceptionName() {
+        return exceptionName;
+    }
+
+    public void setExceptionName(String exceptionName) {
+        this.exceptionName = exceptionName;
     }
 
     public LocalDateTime getLoggedAt() {

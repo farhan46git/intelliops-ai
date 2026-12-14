@@ -35,8 +35,10 @@ public class LogController {
     public ResponseEntity<List<LogResponse>> getLogs(
             @RequestParam(required = false) Long serviceId,
             @RequestParam(required = false) String level,
-            @RequestParam(required = false) String keyword) {
-        return ResponseEntity.ok(logService.getLogs(serviceId, level, keyword));
+            @RequestParam(required = false) String keyword,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "100") int size) {
+        return ResponseEntity.ok(logService.getLogs(serviceId, level, keyword, page, size));
     }
 
     @GetMapping("/{id}")

@@ -27,8 +27,10 @@ public class IncidentController {
     @GetMapping
     public ResponseEntity<List<IncidentResponse>> getIncidents(
             @RequestParam(required = false) String status,
-            @RequestParam(required = false) String severity) {
-        return ResponseEntity.ok(incidentService.getIncidents(status, severity));
+            @RequestParam(required = false) String severity,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "100") int size) {
+        return ResponseEntity.ok(incidentService.getIncidents(status, severity, page, size));
     }
 
     @GetMapping("/{id}")

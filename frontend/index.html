@@ -36,6 +36,7 @@
             <div class="topbar-left">
                 <span class="brand-badge">IntelliOps AI</span>
                 <span class="env-pill">Java 21 + FastAPI ML</span>
+                <span id="platformHealthPill" class="env-pill">ML/AI: Checking...</span>
             </div>
             <div class="topbar-right">
                 <span id="userDisplay" class="user-label"></span>
@@ -86,6 +87,34 @@
                 <div class="panel">
                     <h2>Incident Status Overview</h2>
                     <div id="incidentChartBars" class="bar-chart"></div>
+                </div>
+            </section>
+
+            <!-- Monitored Services Registry -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Monitored Services Registry</h2>
+                </div>
+                <form id="registerServiceForm" class="ingest-form">
+                    <input type="text" id="newServiceName" placeholder="Service name (e.g. billing-service)" required>
+                    <input type="text" id="newServiceDesc" placeholder="Description">
+                    <input type="email" id="newServiceOwner" placeholder="Owner email" value="farhan@intelliops.local">
+                    <button type="submit" id="registerServiceBtn" class="btn btn-primary">Register Service</button>
+                </form>
+                <p id="serviceStatusMsg" class="status-text hidden"></p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Service Name</th>
+                                <th>Description</th>
+                                <th>Owner</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="servicesTableBody"></tbody>
+                    </table>
                 </div>
             </section>
 
@@ -142,9 +171,12 @@
                         <input type="text" id="logSearchInput" placeholder="Search keyword...">
                         <select id="logLevelFilter">
                             <option value="ALL">All Levels</option>
+                            <option value="TRACE">TRACE</option>
+                            <option value="DEBUG">DEBUG</option>
                             <option value="INFO">INFO</option>
                             <option value="WARN">WARN</option>
                             <option value="ERROR">ERROR</option>
+                            <option value="FATAL">FATAL</option>
                             <option value="CRITICAL">CRITICAL</option>
                         </select>
                     </div>

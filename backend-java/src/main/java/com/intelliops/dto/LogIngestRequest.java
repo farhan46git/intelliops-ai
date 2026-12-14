@@ -29,6 +29,10 @@ public class LogIngestRequest {
 
     private String stackTrace;
 
+    private String requestId;
+
+    private String traceId;
+
     public LogIngestRequest() {
     }
 
@@ -110,5 +114,21 @@ public class LogIngestRequest {
 
     public void setStackTrace(String stackTrace) {
         this.stackTrace = stackTrace;
+    }
+
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public void setRequestId(String requestId) {
+        this.requestId = requestId;
+    }
+
+    public String getTraceId() {
+        return traceId;
+    }
+
+    public void setTraceId(String traceId) {
+        this.traceId = traceId;
     }
 }
